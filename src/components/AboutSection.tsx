@@ -1,5 +1,7 @@
 import { PROFILE } from "../data/profile";
 import { Glyph } from "./Glyphs";
+import { NeuralCube } from "./NeuralCube";
+import { Toolbox } from "./Toolbox";
 import { RevealBlock, RevealHeading } from "./RevealHeading";
 
 export const AboutSection = () => {
@@ -79,17 +81,10 @@ export const AboutSection = () => {
               </p>
             </RevealBlock>
 
-            {/* ashishtewari.in-inspired stack count proof pills */}
             <RevealBlock delay={120}>
-              <div className="proof-pills" aria-label="Core engineering strengths">
-                {PROFILE.proofPills.map((p) => (
-                  <span key={p.label} className="proof-pill">
-                    <span className="proof-pill-dot" aria-hidden="true" />
-                    <strong>{p.label}</strong>
-                    <span className="proof-pill-count">{p.count}</span>
-                  </span>
-                ))}
-              </div>
+              <a className="pill pill-outline toolbox-jump" href="#toolbox">
+                <Glyph kind="clover" size="1.4em" /> Explore my tech stack ↓
+              </a>
             </RevealBlock>
           </div>
         </div>
@@ -108,22 +103,9 @@ export const AboutSection = () => {
             ))}
           </div>
 
-          <div
-            className="stats-cube-prop float-prop"
-            data-detect="AI_NEURAL_CUBE"
-            data-conf="0.97"
-            style={{ "--r": "6deg" } as React.CSSProperties}
-            aria-hidden="true"
-          >
-            <img
-              src="/images/opt/prop-cube.webp"
-              alt=""
-              width={460}
-              height={460}
-              loading="lazy"
-            />
-          </div>
+          <NeuralCube />
         </div>
+        <Toolbox />
       </div>
     </section>
   );

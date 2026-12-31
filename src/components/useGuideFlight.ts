@@ -17,6 +17,7 @@ export function useGuideFlight(path: string, suspended: boolean) {
     const el = guide.current;
     if (!el || suspended) return;
     const palm = document.querySelector<HTMLElement>(".hero-palm");
+    const stats = document.querySelector(".stats-wrapper");
     const sections = stops.map(s => document.getElementById(s.id));
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
@@ -61,7 +62,8 @@ export function useGuideFlight(path: string, suspended: boolean) {
             else gameDock = 0;
           }
         }
-        el.toggleAttribute("data-quiet", gameDock === 0);
+        const readingAbout = stops[current].id === "about" && stats && stats.getBoundingClientRect().top < h * 0.9;
+        el.toggleAttribute("data-quiet", gameDock === 0 || !!readingAbout);
         changed = false;
       }
 

@@ -22,7 +22,7 @@ import { ResumePage } from "./pages/ResumePage";
 gsap.registerPlugin(ScrollTrigger);
 
 const App = () => {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
   const navigate = useNavigate();
   const lenisRef = useRef<Lenis | null>(null);
   const firstMountRef = useRef(true);
@@ -103,7 +103,8 @@ const App = () => {
         const el = document.getElementById(hash.slice(1));
         if (el instanceof HTMLElement) {
           if (lenisRef.current) {
-            lenisRef.current.scrollTo(el, { duration: 0.9, force: true });
+            const scene = ScrollTrigger.getById(el.id);
+            lenisRef.current.scrollTo(scene ? scene.end - 20 : el, { duration: 0.9, force: true });
           } else {
             el.scrollIntoView({ behavior: "instant" });
           }
@@ -120,7 +121,7 @@ const App = () => {
       cancelAnimationFrame(rafId);
       window.clearTimeout(settleId);
     };
-  }, [pathname, hash]);
+  }, [pathname, hash, key]);
 
   // Smooth anchor scrolling inside any page (prevents fighting Lenis!)
   useEffect(() => {
@@ -136,7 +137,7 @@ const App = () => {
       if (lenisRef.current) {
         lenisRef.current.scrollTo(el, { duration: 0.95 });
       } else {
-        el.scrollIntoView({ behavior: "smooth" });
+        el.scrollIntoView({ behavior: "instant" });
       }
     };
     document.addEventListener("click", onAnchorClick);
@@ -144,7 +145,7 @@ const App = () => {
   }, []);
 
   // Lock body & Lenis scroll while full-screen menu, avatar modal, or launch intro is active
-  useEffect(() => {
+  useLayoutEffect(() => {
     const locked = menuOpen || avatarOpen || showLaunch;
     document.documentElement.style.overflow = locked ? "hidden" : "";
     if (locked) lenisRef.current?.stop();
@@ -174,26 +175,11 @@ const App = () => {
 
   const handleNavigateHash = useCallback(
     (targetHash: string) => {
+      // Let the menu release its scroll lock before the route effect scrolls.
       setMenuOpen(false);
-      if (pathname === "/") {
-        const el = document.querySelector(targetHash);
-        if (el instanceof HTMLElement) {
-          // Land on the finished statement, after its pinned reveal.
-          const scene = ScrollTrigger.getById(targetHash.slice(1));
-          const target = targetHash === "#top" ? 0 : scene ? scene.end - 20 : el;
-          if (lenisRef.current) {
-            lenisRef.current.scrollTo(target, { duration: 0.95, force: true });
-          } else if (typeof target === "number") {
-            window.scrollTo(0, target);
-          } else {
-            target.scrollIntoView({ behavior: "instant" });
-          }
-        }
-      } else {
-        navigate(targetHash === "#top" ? "/" : `/${targetHash}`);
-      }
+      navigate(`/${targetHash}`, { replace: pathname === "/" && hash === targetHash });
     },
-    [pathname, navigate]
+    [pathname, hash, navigate]
   );
 
   const handleReplayIntro = useCallback(() => {
