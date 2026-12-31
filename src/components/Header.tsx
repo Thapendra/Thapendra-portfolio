@@ -1,8 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { FiVolume2, FiVolumeX } from "react-icons/fi";
+import type { usePipSound } from "./usePipSpeech";
 import { PROFILE } from "../data/profile";
 
 interface HeaderProps {
+  pipSound: ReturnType<typeof usePipSound>;
   menuOpen: boolean;
   onToggleMenu: () => void;
   onOpenAvatar: () => void;
@@ -12,6 +15,7 @@ interface HeaderProps {
 }
 
 export const Header = ({
+  pipSound,
   menuOpen,
   onToggleMenu,
   onOpenAvatar,
@@ -67,6 +71,19 @@ export const Header = ({
         </div>
 
         <div className="header-right">
+          {pipSound.supported && (
+            <button
+              type="button"
+              className="pip-sound"
+              aria-label="Pip voice"
+              aria-pressed={pipSound.enabled}
+              title={pipSound.enabled ? "Mute Pip" : "Unmute Pip"}
+              onClick={pipSound.toggle}
+            >
+              {pipSound.enabled ? <FiVolume2 aria-hidden="true" /> : <FiVolumeX aria-hidden="true" />}
+              <span>Pip</span>
+            </button>
+          )}
           {onToggleScan && (
             <button
               type="button"

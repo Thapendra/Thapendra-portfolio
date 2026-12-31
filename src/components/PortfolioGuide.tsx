@@ -4,6 +4,7 @@ import { challenge, pageCues, projects, stops, suggestLab, type Cue } from "../d
 import { CAPABILITIES } from "../data/capabilities";
 import { Pip } from "./Pip";
 import { useGuideFlight } from "./useGuideFlight";
+import { usePipSpeech } from "./usePipSpeech";
 
 const tricks = [
   { move: "hop", mark: "✦", line: "Boop received. Altitude gained." },
@@ -16,10 +17,10 @@ const tricks = [
   { move: "loop", mark: "↻", line: "Back where I started. Nailed it." },
 ];
 
-type Props = { hidden: boolean; scanning: boolean };
+type Props = { hidden: boolean; scanning: boolean; voiceEnabled: boolean };
 
-export function PortfolioGuide({ hidden, scanning }: Props) {
-  const { pathname } = useLocation();
+export function PortfolioGuide({ hidden, scanning, voiceEnabled }: Props) {
+  const { pathname, key } = useLocation();
   const { guide, section } = useGuideFlight(pathname, hidden);
   const stop = stops[section];
   const [interests, setInterests] = useState<string[]>([]);
@@ -93,11 +94,19 @@ export function PortfolioGuide({ hidden, scanning }: Props) {
   const recommendation = stop.id === "labs" ? suggestLab(interests) : undefined;
   const cue: Cue = scanning ? { look: "pilot", lead: "Scanner on.", line: "Move over an object to identify it." }
     : reaction ?? recommendation ?? (stop.id === "contact" ? stop : route ?? stop);
+  const scene = key + stop.id + cue.lead + cue.line;
+  const voice = usePipSpeech(voiceEnabled && !hidden, scene);
+
+  function tapPip() {
+    const next = ++count.current;
+    setTap(next);
+    voice.say(tricks[(next - 1) % tricks.length].line);
+  }
 
   return (
-    <aside ref={guide} className="pip-guide no-print" data-stop={stop.id} data-look={cue.look} hidden={hidden} aria-label="Pip’s portfolio tour">
+    <aside ref={guide} className="pip-guide no-print" data-stop={stop.id} data-look={cue.look} data-speaking={voice.speaking} hidden={hidden} aria-label="Pip’s portfolio tour">
       <button className="pip-touch" type="button" aria-label="Give Pip a tap" title="Tap Pip"
-        onClick={() => setTap(++count.current)}>
+        onClick={tapPip}>
         <span className="pip-float">
           <span key={tap} className="pip-gesture" data-move={trick?.move}>
             <Pip look={cue.look} />
@@ -108,8 +117,11 @@ export function PortfolioGuide({ hidden, scanning }: Props) {
       <span role="status" className="pip-feedback">
         {trick && <span key={tap} className="pip-caption pip-remark">{trick.line}</span>}
       </span>
-      {cue.lead && <span key={pathname + stop.id + cue.lead} className="pip-caption">
-        <strong>{cue.lead}</strong>{" "}{cue.line}
+      {cue.lead && <span key={scene + voiceEnabled} className="pip-caption"
+        onAnimationStart={event => {
+          if (event.animationName === "pipCaption") voice.announce(event.currentTarget);
+        }}>
+        <strong>{cue.lead}</strong>{" "}{cue === stops[0] && voiceEnabled ? "Tap for sound!" : cue.line}
       </span>}
     </aside>
   );

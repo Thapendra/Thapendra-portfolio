@@ -359,26 +359,26 @@
   overflow: hidden;
   background: var(--signal);
   color: var(--on-signal);
-  animation: flightReveal 1.24s both;
+  animation: flightReveal 2s both;
 }
 
 .flight-scene {
   width: min(82vw, 112svh, 860px);
   overflow: visible;
-  animation: flightArrive .28s var(--ease) both;
+  animation: flightArrive .45s var(--ease) both;
 }
 
 .flight-avatar {
   transform-origin: 304px 93px;
-  animation: flightLaunch 1.08s ease-in-out both;
+  animation: flightLaunch 1.74s ease-in-out both;
   filter: drop-shadow(0 12px 8px rgb(24 14 34 / 14%));
 }
 
 .flight-line {
   stroke-dasharray: 1;
-  animation: flightTrail .78s .12s linear both;
+  animation: flightTrail 1.24s .2s linear both;
 }
-.flight-pip { animation: flightTakeoff .12s steps(1) both; }
+.flight-pip { animation: flightTakeoff .2s steps(1) both; }
 @keyframes flightTakeoff { from { opacity: 0; } to { opacity: 1; } }
 
 .flight-footer {
@@ -408,7 +408,7 @@
   height: 100%;
   background: currentColor;
   transform-origin: left;
-  animation: flightProgress .98s ease-in-out both;
+  animation: flightProgress 1.58s ease-in-out both;
 }
 
 @keyframes flightProgress { from { transform: scaleX(0); } }

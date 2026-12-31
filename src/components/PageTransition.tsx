@@ -22,14 +22,18 @@ export function PageTransition() {
     previous.current = key;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     setActive(key);
-    const timer = window.setTimeout(() => setActive(undefined), 1350);
+    // Fallback if the browser cancels the reveal animation.
+    const timer = window.setTimeout(() => setActive(undefined), 2300);
     return () => window.clearTimeout(timer);
   }, [key]);
 
   if (active !== key) return null;
 
   return (
-    <div key={key} className="flight-screen no-print" aria-hidden="true">
+    <div key={key} className="flight-screen no-print" aria-hidden="true"
+      onAnimationEnd={event => {
+        if (event.animationName === "flightReveal") setActive(undefined);
+      }}>
       <svg className="flight-scene" viewBox="0 0 740 390">
         <defs>
           <clipPath id="flight-palm">
@@ -46,7 +50,7 @@ export function PageTransition() {
         </g>
         <path className="flight-line" d={trail} stroke="currentColor" fill="none" strokeWidth="4" strokeLinecap="round" pathLength="1" />
         <g className="flight-pip">
-          <animateMotion path={trail} begin=".12s" dur=".78s" fill="freeze" />
+          <animateMotion path={trail} begin=".2s" dur="1.24s" fill="freeze" />
           <g transform="scale(-.39 .39) translate(-108 -108)" clipPath="url(#flight-pip)">
             <image href="/images/opt/thapendra-air.webp" x="-975" y="-38" width="1254" height="1254" />
           </g>

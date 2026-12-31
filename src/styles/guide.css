@@ -1,3 +1,38 @@
+.pip-sound {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--tile-a);
+  font: 600 .73rem var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.pip-sound:hover { border-color: var(--signal); }
+.pip-sound svg { font-size: 1.1rem; }
+.pip-sound[aria-pressed="true"] svg { color: var(--signal); }
+.pip-sound[aria-pressed="false"] { color: var(--muted); }
+
+@media (max-width: 775px) {
+  .pip-sound { width: 40px; height: 40px; padding: 0; }
+  .pip-sound span { display: none; }
+  .header-right { gap: 7px; }
+}
+@media (max-width: 690px) {
+  .site-header .site-header-bar { padding-inline: 10px; gap: 6px; }
+  .site-header .header-cta { display: none; }
+  .site-header .header-left { gap: 8px; }
+}
+@media (max-width: 375px) {
+  .site-header .header-right { gap: 4px; }
+  .site-header .hamburger-btn { width: 40px; height: 40px; }
+  .site-header .wordmark-tld, .site-header .wordmark-dot { display: none; }
+}
+
 /* Only the robot itself is a hit target. Captions never block the page. */
 .pip-guide {
   position: fixed;
@@ -10,6 +45,8 @@
   will-change: transform;
 }
 
+/* Start captions and speech only once the page transition clears. */
+.flight-screen ~ .pip-guide,
 .pip-guide:not([data-pose]), .pip-guide[hidden] { display: none; }
 
 .pip-touch {
@@ -26,6 +63,22 @@
 
 .pip-touch:focus-visible { outline: 3px solid var(--ink-lavender); }
 .pip-touch > * { pointer-events: none; }
+.pip-guide[data-speaking="true"] .pip-touch::before {
+  content: "";
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  border: 2px solid var(--signal);
+  opacity: .7;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pip-guide[data-speaking="true"] .pip-touch::before { animation: pipVoice .8s ease-out infinite; }
+}
+@keyframes pipVoice {
+  from { scale: .75; opacity: 1; }
+  to { scale: 1.42; opacity: 0; }
+}
 .pip-gesture, .pip-float { display: block; }
 .pip-float {
   rotate: var(--pip-bank, 0deg);

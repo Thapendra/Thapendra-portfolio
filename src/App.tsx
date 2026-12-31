@@ -9,6 +9,7 @@ import { Header } from "./components/Header";
 import { MenuOverlay } from "./components/MenuOverlay";
 import { AvatarModal } from "./components/AvatarModal";
 import { PortfolioGuide } from "./components/PortfolioGuide";
+import { usePipSound } from "./components/usePipSpeech";
 import { Footer } from "./components/Footer";
 import { PageTransition } from "./components/PageTransition";
 import { LaunchIntro } from "./components/LaunchIntro";
@@ -31,6 +32,7 @@ const App = () => {
   const [avatarOpen, setAvatarOpen] = useState(false);
   const [overLime, setOverLime] = useState(false);
   const [scanActive, setScanActive] = useState(false);
+  const pipSound = usePipSound();
   // Visitors can still play the intro from the menu or footer.
   const [showLaunch, setShowLaunch] = useState(false);
 
@@ -192,11 +194,12 @@ const App = () => {
 
       <PageTransition />
 
-      <PortfolioGuide hidden={showLaunch || menuOpen || avatarOpen} scanning={scanActive} />
+      <PortfolioGuide hidden={showLaunch || menuOpen || avatarOpen} scanning={scanActive} voiceEnabled={pipSound.enabled} />
       <CustomCursor />
       <VisionScanner active={scanActive} onExit={() => setScanActive(false)} />
       <DraftingRails />
       <Header
+        pipSound={pipSound}
         menuOpen={menuOpen}
         onToggleMenu={() => setMenuOpen((o) => !o)}
         onOpenAvatar={() => setAvatarOpen(true)}
