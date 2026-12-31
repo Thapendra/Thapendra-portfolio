@@ -2,6 +2,28 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 const preference = "pip-voice";
 
+// Web Speech exposes names and locales, but no age or gender fields.
+function pipVoice(voices: SpeechSynthesisVoice[]) {
+  const english = voices.filter(v => /^en([-_]|$)/i.test(v.lang));
+  const localFirst = (matches: SpeechSynthesisVoice[]) =>
+    matches.find(v => v.localService) ?? matches[0];
+  const boys = english.filter(({ name }) =>
+    /\b(boy|justin|kevin|junior)\b/i.test(name) ||
+    (/\bmale\b/i.test(name) && /\b(child|teen|teenager|kid)\b/i.test(name))
+  );
+  if (boys.length) return { voice: localFirst(boys), pitch: 1, rate: 1.04 };
+
+  // Give the male fallback a lighter, quicker delivery. Prefer Indian English.
+  const male = english.filter(({ name }) =>
+    /\b(male|ravi|prabhat|aarav|arjun|kunal|rishi|arun|daniel|evan|aaron|alex|tom|fred|oliver|george|david|mark|guy|ryan|christopher|eric|brian|andrew|roger|james|matthew|joey)\b/i.test(name)
+  );
+  const indian = male.filter(v => /^en[-_]IN$/i.test(v.lang));
+  const voice = localFirst(indian) ?? localFirst(male);
+  if (voice) return { voice, pitch: 1.5, rate: 1.09 };
+
+  return { voice: localFirst(english), pitch: 1.24, rate: 1.09 };
+}
+
 export function usePipSound() {
   const supported = typeof window !== "undefined" &&
     !!window.speechSynthesis && typeof window.SpeechSynthesisUtterance === "function";
@@ -59,12 +81,11 @@ export function usePipSpeech(enabled: boolean, scene: string) {
     if (!enabled || document.hidden || !line) return;
     const synth = window.speechSynthesis;
     const message = new SpeechSynthesisUtterance(line);
-    const english = synth.getVoices().filter(v => /^en(-|$)/i.test(v.lang) && v.localService);
-    const voice = english.find(v => v.lang === "en-IN") ?? english.find(v => v.default) ?? english[0];
+    const { voice, pitch, rate } = pipVoice(synth.getVoices());
     if (voice) message.voice = voice;
     message.lang = voice?.lang ?? "en-IN";
-    message.pitch = 1.18;
-    message.rate = 1.04;
+    message.pitch = pitch;
+    message.rate = rate;
     message.volume = 1;
     message.onstart = () => {
       if (current.current === message) setSpeaking(true);
