@@ -77,7 +77,7 @@ export const Header = ({
               className="pip-sound"
               aria-label="Pip voice"
               aria-pressed={pipSound.enabled}
-              title={pipSound.enabled ? "Mute Pip" : "Unmute Pip"}
+              title={`${pipSound.enabled ? "Mute" : "Unmute"} Pip · Voice by elevenlabs.io`}
               onClick={pipSound.toggle}
             >
               {pipSound.enabled ? <FiVolume2 aria-hidden="true" /> : <FiVolumeX aria-hidden="true" />}

@@ -207,6 +207,9 @@ export const Footer = ({
         <span>
           {PROFILE.phone} · {PROFILE.location} · {PROFILE.timezoneLabel}
         </span>
+        <a href="https://elevenlabs.io/" target="_blank" rel="noopener noreferrer">
+          Pip’s voice by elevenlabs.io
+        </a>
         <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
           <button type="button" className="replay-intro-btn" onClick={onReplayIntro}>
             ↺ Replay intro

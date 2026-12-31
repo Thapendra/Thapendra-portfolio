@@ -6,7 +6,7 @@ export type Outfit = "plain" | "builder" | "dj" | "lab" | "formal" | "pilot" | "
 export type Cue = { look: Outfit; lead: string; line: string };
 
 export const stops = [
-  { id: "top", look: "plain", lead: "I’m Pip.", line: "Tap me!" },
+  { id: "top", look: "plain", lead: "Beep boop! I’m Pip.", line: "Tap me!" },
   { id: "work", look: "builder", lead: "Hard hat on.", line: "Pick a project. I supervised both." },
   { id: "why", look: "dj", lead: "Wait for the wheel.", line: "That’s my cue to roll." },
   { id: "about", look: "plain", lead: "Meet my human.", line: "Check the receipt for his specs." },
