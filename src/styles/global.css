@@ -1,0 +1,417 @@
+/* ══════════════════════════════════════════════════════════════════
+   Global Shell, Drafting Rails, Crosshairs, Pills, Reveals & Cursor
+   ══════════════════════════════════════════════════════════════════ */
+
+.site-shell {
+  position: relative;
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--fg);
+  transition: background-color 0.45s var(--ease), color 0.45s var(--ease);
+}
+
+/* Full-height fixed architectural drafting rails */
+.draft-rails {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+  display: flex;
+  justify-content: center;
+}
+
+.draft-rails-inner {
+  width: min(100%, calc(var(--max-w) + var(--rail) * 2));
+  height: 100%;
+  margin: 0 auto;
+  position: relative;
+  border-left: 1px solid var(--grid);
+  border-right: 1px solid var(--grid);
+}
+
+@media (max-width: 1488px) {
+  .draft-rails-inner {
+    width: calc(100% - var(--rail) * 2);
+  }
+}
+
+.frame {
+  width: min(100% - var(--rail) * 2, calc(var(--max-w) + var(--rail) * 2));
+  margin: 0 auto;
+  padding-inline: var(--pad);
+  position: relative;
+}
+
+@media (max-width: 640px) {
+  .frame {
+    padding-inline: 18px;
+  }
+}
+
+/* Section horizontal hairline + '+' crosshair markers */
+.hairline-divider {
+  position: relative;
+  width: min(100% - var(--rail) * 2, calc(var(--max-w) + var(--rail) * 2));
+  margin: 0 auto;
+  height: 1px;
+  background: var(--grid);
+  z-index: 4;
+}
+
+.hairline-divider::before,
+.hairline-divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  transform: translate(-50%, -50%);
+  background:
+    linear-gradient(var(--fg), var(--fg)) center / 1px 11px no-repeat,
+    linear-gradient(var(--fg), var(--fg)) center / 11px 1px no-repeat;
+  opacity: 0.65;
+}
+
+.hairline-divider::before {
+  left: 0;
+}
+
+.hairline-divider::after {
+  left: 100%;
+}
+
+/* Typography utilities */
+.mono-label {
+  font-family: var(--mono);
+  font-size: var(--label-size);
+  font-weight: 500;
+  letter-spacing: 0.055em;
+  line-height: 1.45;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.display-heading {
+  font-family: var(--headline);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  line-height: 1.1;
+  text-wrap: balance;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Thick acid-lime underline reveal */
+.reveal-heading {
+  display: inline-block;
+  position: relative;
+  max-width: 100%;
+  padding-bottom: 0.18em;
+}
+
+.reveal-heading-inner {
+  display: block;
+}
+
+.reveal-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: clamp(4px, 0.07em, 7px);
+  width: 100%;
+  background: var(--signal);
+  border-radius: 3px;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.9s var(--ease);
+}
+
+.reveal-heading.is-in .reveal-bar {
+  transform: scaleX(1);
+}
+
+.reveal-fade {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+}
+
+.reveal-fade.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Inline acid-lime mini vector icons inside body copy */
+.inline-glyph {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: -0.14em;
+  margin-inline: 0.14em;
+  color: var(--signal);
+  flex-shrink: 0;
+}
+
+.inline-glyph-dark {
+  color: var(--on-signal);
+}
+
+/* Pill buttons */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: var(--radius-pill);
+  font-family: var(--text);
+  font-weight: 700;
+  font-size: 0.98rem;
+  letter-spacing: -0.01em;
+  border: 1px solid transparent;
+  transition: transform 0.35s var(--ease), background-color 0.3s var(--ease),
+    color 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+  white-space: nowrap;
+}
+
+.pill:hover {
+  transform: translateY(-2px);
+}
+
+.pill:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.pill-signal {
+  background: var(--signal);
+  color: var(--on-signal);
+}
+
+.pill-signal:hover {
+  box-shadow: 0 10px 30px -8px var(--signal-dim), 0 0 0 3px var(--signal-dim);
+}
+
+.pill-bone {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.pill-bone:hover {
+  background: #ffffff;
+}
+
+.pill-outline {
+  background: transparent;
+  color: var(--fg);
+  border-color: var(--line);
+}
+
+.pill-outline:hover {
+  border-color: var(--signal);
+  color: var(--signal);
+}
+
+.pill-dark {
+  background: var(--tile-a);
+  color: var(--fg);
+  border-color: var(--line);
+}
+
+.pill-dark:hover {
+  background: var(--tile-b);
+  border-color: var(--fg);
+}
+
+/* ashishtewari.in-inspired nested pill CTA with circular arrow badge */
+.pill-nested {
+  padding: 6px 6px 6px 24px;
+  gap: 14px;
+}
+
+.pill-nested-arrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--signal);
+  color: var(--on-signal);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  font-weight: 700;
+  transition: transform 0.4s var(--ease);
+}
+
+.pill-nested:hover .pill-nested-arrow {
+  transform: rotate(45deg) scale(1.06);
+}
+
+.pill-pulse {
+  animation: pillPulse 2.4s var(--ease) infinite;
+}
+
+@keyframes pillPulse {
+  0% {
+    box-shadow: 0 0 0 0 var(--signal-dim);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(199, 255, 62, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(199, 255, 62, 0);
+  }
+}
+
+@keyframes spinSlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px) rotate(var(--r, 0deg));
+  }
+  50% {
+    transform: translateY(-10px) rotate(calc(var(--r, 0deg) + 3deg));
+  }
+}
+
+@keyframes marqueeX {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marqueeXReverse {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Halftone dot-matrix display accent (leandropuca.it inspiration) */
+.halftone-num {
+  background-image: radial-gradient(var(--signal) 1.5px, transparent 1.6px);
+  background-size: 6px 6px;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--signal);
+  font-family: var(--display);
+  font-weight: 700;
+}
+
+/* Torn zig-zag paper receipt card (quang.studio inspiration) */
+.receipt-card {
+  position: relative;
+  background: var(--fg);
+  color: var(--bg);
+  padding: 28px 26px 30px;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  line-height: 1.6;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  transform: rotate(2deg);
+  transition: transform 0.45s var(--ease);
+}
+
+.receipt-card:hover {
+  transform: rotate(0deg) translateY(-4px);
+}
+
+.receipt-card::before,
+.receipt-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 12px;
+  background-size: 16px 12px;
+  background-repeat: repeat-x;
+}
+
+.receipt-card::before {
+  top: -11px;
+  background-image:
+    linear-gradient(135deg, transparent 50%, var(--fg) 50%),
+    linear-gradient(225deg, transparent 50%, var(--fg) 50%);
+}
+
+.receipt-card::after {
+  bottom: -11px;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--fg) 50%),
+    linear-gradient(315deg, transparent 50%, var(--fg) 50%);
+}
+
+/* Sleek hollow cursor ring — never obscures button text or shifts bone to indigo */
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--signal);
+  background: transparent;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
+  transition: width 0.25s var(--ease), height 0.25s var(--ease),
+    opacity 0.25s var(--ease), background-color 0.25s var(--ease),
+    border-color 0.25s var(--ease);
+  opacity: 0;
+  box-shadow: 0 0 0 1px rgba(16, 17, 15, 0.35);
+}
+
+.custom-cursor.is-visible {
+  opacity: 0.9;
+}
+
+.custom-cursor.is-hover {
+  width: 40px;
+  height: 40px;
+  background: color-mix(in srgb, var(--signal) 12%, transparent);
+  opacity: 1;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .custom-cursor {
+    display: none !important;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .pill-pulse,
+  .stamp-ring-svg,
+  .marquee-track,
+  .float-prop,
+  .header-avatar-btn,
+  .header-avatar-btn img,
+  .hero-glow,
+  .hero-character-img,
+  .menu-portrait-img,
+  .cap-showcase-character,
+  .cap-showcase-character img,
+  .avatar-disk,
+  .avatar-disk img,
+  .wave-speech {
+    animation: none !important;
+  }
+
+  .reveal-fade,
+  .reveal-bar {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

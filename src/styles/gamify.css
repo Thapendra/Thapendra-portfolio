@@ -1,0 +1,615 @@
+/* ══════════════════════════════════════════════════════════════════
+   Gamification Layer — YOLOv8 Vision Scanner & 20s Build My Stack Quest
+   Pure GPU transform/opacity transitions, matching #10110f / #f2f0e8 / #c7ff3e
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ── Header [ SCAN ] Toggle Button ── */
+.scan-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--tile-a);
+  color: var(--fg);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  transition: border-color 0.25s var(--ease), background-color 0.25s var(--ease),
+    color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  white-space: nowrap;
+}
+
+.scan-toggle-btn:hover {
+  border-color: var(--signal);
+  color: var(--signal);
+}
+
+.scan-toggle-btn.is-active {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: var(--on-signal);
+  box-shadow: 0 0 0 4px var(--signal-dim);
+}
+
+.scan-btn-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--signal);
+  display: inline-block;
+}
+
+.scan-toggle-btn.is-active .scan-btn-dot {
+  background: var(--on-signal);
+  animation: scanBlink 1s steps(2) infinite;
+}
+
+@keyframes scanBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+@media (max-width: 640px) {
+  .scan-toggle-btn {
+    width: 40px;
+    height: 40px;
+    min-height: 40px;
+    padding: 0;
+    justify-content: center;
+  }
+  .scan-btn-label {
+    display: none;
+  }
+}
+
+/* ── Live YOLOv8 Vision Scanner Overlay ── */
+html.is-scan-mode body {
+  cursor: crosshair;
+}
+
+html.is-scan-mode .custom-cursor {
+  display: none !important;
+}
+
+.vision-hud-root {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Subtle CRT / camera lens corner vignette while active */
+.vision-vignette {
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 120px rgba(16, 17, 15, 0.55);
+  border: 1px solid color-mix(in srgb, var(--signal) 28%, transparent);
+}
+
+/* Faint corner framing ticks */
+.vision-corner {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--signal);
+  opacity: 0.7;
+}
+.vision-corner.tl { top: 14px; left: 14px; border-right: 0; border-bottom: 0; }
+.vision-corner.tr { top: 14px; right: 14px; border-left: 0; border-bottom: 0; }
+.vision-corner.bl { bottom: 14px; left: 14px; border-right: 0; border-top: 0; }
+.vision-corner.br { bottom: 14px; right: 14px; border-left: 0; border-top: 0; }
+
+/* Single shared GPU bounding-box reticle snapping to hovered [data-detect] targets */
+.vision-bbox {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 120px;
+  height: 120px;
+  opacity: 0;
+  transform: translate3d(-200px, -200px, 0);
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.18s ease;
+  will-change: transform, width, height, opacity;
+  background: color-mix(in srgb, var(--signal) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--signal) 45%, transparent);
+  border-radius: 6px;
+}
+
+.vision-bbox.is-locked {
+  opacity: 1;
+}
+
+.vision-bbox::before,
+.vision-bbox::after,
+.vision-bbox-corners::before,
+.vision-bbox-corners::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 3px solid var(--signal);
+}
+
+.vision-bbox::before { top: -2px; left: -2px; border-right: 0; border-bottom: 0; }
+.vision-bbox::after { top: -2px; right: -2px; border-left: 0; border-bottom: 0; }
+.vision-bbox-corners::before { bottom: -2px; left: -2px; border-right: 0; border-top: 0; }
+.vision-bbox-corners::after { bottom: -2px; right: -2px; border-left: 0; border-top: 0; }
+
+/* Scanning laser line sweeping vertically inside locked bbox */
+.vision-scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--signal);
+  box-shadow: 0 0 12px var(--signal);
+  animation: bboxScan 1.5s linear infinite;
+}
+
+@keyframes bboxScan {
+  0% { top: 4%; opacity: 0.95; }
+  100% { top: 96%; opacity: 0.25; }
+}
+
+.vision-bbox-label {
+  position: absolute;
+  left: -2px;
+  bottom: calc(100% + 6px);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--signal);
+  color: var(--on-signal);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.vision-bbox-label.flip-inside {
+  bottom: auto;
+  top: 6px;
+  left: 6px;
+}
+
+/* Free-roaming crosshair + live (x, y) readout */
+.vision-reticle {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  margin-left: -14px;
+  margin-top: -14px;
+  transform: translate3d(-100px, -100px, 0);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.vision-reticle.is-visible {
+  opacity: 0.85;
+}
+
+.vision-reticle::before,
+.vision-reticle::after {
+  content: "";
+  position: absolute;
+  background: var(--signal);
+}
+.vision-reticle::before { top: 50%; left: 0; right: 0; height: 1px; }
+.vision-reticle::after { left: 50%; top: 0; bottom: 0; width: 1px; }
+
+.vision-coords {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  color: var(--signal);
+  background: rgba(16, 17, 15, 0.84);
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+/* Bottom-left persistent telemetry pill */
+.vision-strip {
+  pointer-events: auto;
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--signal);
+  background: rgba(12, 14, 11, 0.92);
+  backdrop-filter: blur(12px);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--fg);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  max-width: calc(100vw - 40px);
+}
+
+.vision-strip-model {
+  color: var(--signal);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.vision-strip-sep {
+  opacity: 0.3;
+}
+
+.vision-strip-exit {
+  background: var(--signal);
+  color: var(--on-signal);
+  border: 0;
+  border-radius: var(--radius-pill);
+  padding: 4px 10px;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.vision-toast {
+  position: fixed;
+  top: 102px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  background: var(--signal);
+  color: var(--on-signal);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  animation: toastPop 0.4s var(--ease-spring) both;
+}
+
+@keyframes toastPop {
+  from { opacity: 0; transform: translate(-50%, -12px) scale(0.92); }
+  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+/* ── 20-Second "Build My Stack" Drag-or-Click Quest ── */
+.sim-mode-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.sim-mode-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+.sim-mode-tab {
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: var(--label-size);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  transition: background-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.sim-mode-tab.is-active {
+  background: var(--signal);
+  color: var(--on-signal);
+}
+
+.quest-timer-pill {
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-family: var(--mono);
+  font-size: 0.88rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.quest-timer-pill.is-urgent {
+  border-color: #ff6a3d;
+  color: #ff6a3d;
+  animation: urgentPulse 0.6s ease-in-out infinite;
+}
+
+@keyframes urgentPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+.quest-brief {
+  margin: 0 0 20px;
+  font-size: 1rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.quest-brief strong {
+  color: var(--fg);
+}
+
+.quest-gauges {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.quest-gauge {
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.quest-gauge.is-pass {
+  border-color: color-mix(in srgb, var(--signal) 65%, var(--line));
+}
+
+.quest-gauge.is-fail {
+  border-color: #ff6a3d;
+}
+
+.quest-gauge-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.quest-gauge strong {
+  font-family: var(--display);
+  font-size: 1.45rem;
+  line-height: 1;
+}
+
+.quest-gauge.is-pass strong { color: var(--signal); }
+.quest-gauge.is-fail strong { color: #ff6a3d; }
+
+.quest-gauge-bar {
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.quest-gauge-bar > div {
+  height: 100%;
+  border-radius: 99px;
+  background: var(--signal);
+  transition: width 0.35s var(--ease), background-color 0.25s ease;
+}
+
+.quest-gauge.is-fail .quest-gauge-bar > div {
+  background: #ff6a3d;
+}
+
+/* 4 Drop Slots */
+.quest-slots {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.quest-slot {
+  min-height: 106px;
+  border-radius: 16px;
+  border: 1.5px dashed var(--line);
+  background: rgba(255, 255, 255, 0.02);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  transition: border-color 0.25s var(--ease), background-color 0.25s var(--ease);
+}
+
+.quest-slot.is-over {
+  border-color: var(--signal);
+  background: var(--signal-dim);
+}
+
+.quest-slot.is-filled {
+  border-style: solid;
+  border-color: var(--signal);
+  background: color-mix(in srgb, var(--signal) 10%, var(--bg));
+}
+
+.quest-slot-name {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: var(--fg);
+}
+
+.quest-slot-stats {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  color: var(--signal);
+}
+
+.quest-slot-empty {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+
+.quest-slot-clear {
+  align-self: flex-start;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  color: var(--muted);
+  text-decoration: underline;
+}
+
+.quest-slot-clear:hover {
+  color: var(--signal);
+}
+
+/* Draggable / Clickable Component Tray */
+.quest-tray {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.quest-tray-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quest-chip {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  text-align: left;
+  cursor: grab;
+  transition: transform 0.22s var(--ease), border-color 0.22s var(--ease),
+    background-color 0.22s var(--ease);
+}
+
+.quest-chip:hover {
+  border-color: var(--signal);
+  transform: translateY(-2px);
+}
+
+.quest-chip:active {
+  cursor: grabbing;
+}
+
+.quest-chip.is-selected {
+  border-color: var(--signal);
+  background: var(--signal);
+  color: var(--on-signal);
+}
+
+.quest-chip strong {
+  font-family: var(--display);
+  font-size: 0.88rem;
+  line-height: 1.2;
+}
+
+.quest-chip span {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  opacity: 0.78;
+}
+
+.quest-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.quest-result {
+  padding: 18px 20px;
+  border-radius: 16px;
+  border: 1.5px solid var(--line);
+  background: var(--bg);
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.quest-result.is-win {
+  border-color: var(--signal);
+  background: color-mix(in srgb, var(--signal) 12%, var(--bg));
+}
+
+.quest-result.is-loss {
+  border-color: #ff6a3d;
+  background: rgba(255, 106, 61, 0.08);
+}
+
+.quest-rank {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--signal);
+  color: var(--on-signal);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  margin-right: 10px;
+}
+
+@media (max-width: 960px) {
+  .quest-slots,
+  .quest-tray {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .quest-gauges,
+  .quest-slots,
+  .quest-tray {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vision-scanline,
+  .scan-toggle-btn.is-active .scan-btn-dot,
+  .quest-timer-pill.is-urgent {
+    animation: none !important;
+  }
+}

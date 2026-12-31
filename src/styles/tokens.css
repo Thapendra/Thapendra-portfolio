@@ -1,0 +1,187 @@
+/* ══════════════════════════════════════════════════════════════════
+   Design System Tokens — Primary blueprint: joseadrianbuctuanon.dev
+   Converged with leandropuca.it & quang.studio dark/bone/acid-lime
+   ══════════════════════════════════════════════════════════════════ */
+
+@font-face {
+  font-family: "Bowlby One SC";
+  src: url("/fonts/bowlby-one-sc-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Permanent Marker";
+  src: url("/fonts/permanent-marker-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Core Canvas & Ink */
+  --bg: #10110f;
+  --fg: #f2f0e8;
+  --tile-a: #1a1b18;
+  --tile-b: #232420;
+  --muted: #9b9d95;
+  --line: #2e2f2b;
+  --grid: rgba(242, 240, 232, 0.12);
+  --grid-strong: rgba(242, 240, 232, 0.22);
+
+  /* Signature Acid Lime (JAB.DEV default) */
+  --signal: #c7ff3e;
+  --signal-dim: rgba(199, 255, 62, 0.16);
+  --on-signal: #10110f;
+  --inv-bg: #c7ff3e;
+  --inv-fg: #10110f;
+  --inv-muted: #4c5a26;
+
+  /* Overlays & Footer */
+  --menu-bg: #0a0b09;
+  --menu-line: rgba(242, 240, 232, 0.14);
+  --footer-bg: #0b0c0a;
+  --ink-lavender: #b9a7ee;
+  --ink-amber: #ffc83d;
+
+  /* Typography */
+  --display: "General Sans", "Segoe UI", system-ui, sans-serif;
+  --poster: "Anton", Impact, "Arial Narrow", var(--display);
+  --headline: "Bowlby One SC", Impact, "Arial Black", sans-serif;
+  --text: var(--display);
+  --label-size: 0.8125rem;
+  --reading-size: clamp(1rem, 1.25vw, 1.125rem);
+  --card-title: clamp(1.375rem, 2vw, 1.875rem);
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Frame Geometry */
+  --max-w: 1440px;
+  --rail: 24px;
+  --pad: 48px;
+  --radius-card: 24px;
+  --radius-media: 20px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Legacy vars mapped safely */
+  --accentColor: var(--signal);
+  --backgroundColor: var(--bg);
+}
+
+/* Optional accent shift — nod to the original portfolio's teal palette */
+html[data-accent="teal"] {
+  --signal: #5eead4;
+  --signal-dim: rgba(94, 234, 212, 0.16);
+  --on-signal: #0a0e17;
+  --inv-bg: #5eead4;
+  --inv-fg: #0a0e17;
+  --inv-muted: #1b4d47;
+  --bg: #0d1112;
+  --tile-a: #141a1c;
+  --tile-b: #1d2528;
+  --footer-bg: #090c0d;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --rail: 12px;
+    --pad: 24px;
+    --radius-card: 20px;
+    --radius-media: 16px;
+  }
+}
+
+/* Base Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--text);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+  scroll-behavior: auto; /* Lenis owns smooth scrolling */
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--text);
+  font-weight: 500;
+  letter-spacing: -0.005em;
+  overflow-x: clip;
+  user-select: text;
+}
+
+::selection {
+  background: var(--signal);
+  color: var(--on-signal);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img,
+svg {
+  display: block;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

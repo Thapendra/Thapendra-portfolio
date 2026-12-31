@@ -1,0 +1,19 @@
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { BrowserRouter } from "react-router-dom";
+import App from "./App.tsx";
+import "./styles/tokens.css";
+import "./styles/global.css";
+import "./styles/sections.css";
+import "./styles/pages.css";
+import "./styles/launch.css";
+import "./styles/gamify.css";
+import "./styles/guide.css";
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
+  </StrictMode>
+);
