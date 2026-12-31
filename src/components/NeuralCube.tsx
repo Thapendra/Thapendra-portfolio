@@ -1,10 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { FiPause, FiPlay } from "react-icons/fi";
 import { createPuzzle } from "./neuralPuzzle";
 
 export function NeuralCube() {
   const canvas = useRef<HTMLCanvasElement>(null);
-  const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(false);
 
   useEffect(() => {
@@ -27,7 +25,7 @@ export function NeuralCube() {
       if (last) elapsed.current += Math.min(64, now - last);
       last = now;
       puzzle.current(elapsed.current, reduced);
-      if (!paused && !reduced) frame = requestAnimationFrame(render);
+      if (!reduced) frame = requestAnimationFrame(render);
     };
     const visibility = new IntersectionObserver(([entry]) => {
       cancelAnimationFrame(frame);
@@ -39,16 +37,11 @@ export function NeuralCube() {
       visibility.disconnect();
       cancelAnimationFrame(frame);
     };
-  }, [paused, reduced]);
+  }, [reduced]);
 
   return (
     <div className="stats-cube-prop" data-detect="AI_NEURAL_CUBE" data-conf="0.97">
       <canvas width="640" height="640" ref={canvas} role="img" aria-label="A self-solving cube of glowing circuits" />
-      {!reduced && (
-        <button type="button" onClick={() => setPaused(p => !p)} aria-label={paused ? "Play cube animation" : "Pause cube animation"}>
-          {paused ? <FiPlay /> : <FiPause />} {paused ? "Play" : "Pause"}
-        </button>
-      )}
     </div>
   );
 }

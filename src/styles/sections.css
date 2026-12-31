@@ -1515,21 +1515,6 @@
   filter: drop-shadow(0 24px 20px #0008);
 }
 
-.stats-cube-prop button {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-pill);
-  padding: 9px 16px;
-  color: var(--fg);
-  background: var(--bg);
-  font: 500 0.75rem var(--mono);
-  z-index: 1;
-}
-.stats-cube-prop button svg { color: var(--signal); }
-.stats-cube-prop button:hover { border-color: var(--signal); }
-
 .toolbox {
   padding-top: clamp(105px, 9vw, 145px);
 }
@@ -1796,12 +1781,14 @@
 
 .cap-showcase-character {
   position: absolute;
-  right: 1.5%;
-  bottom: 24px;
-  width: 32%;
+  right: -1%;
+  bottom: 13%;
+  width: 40%;
+  display: grid;
+  aspect-ratio: 1;
   pointer-events: none;
   z-index: 1;
-  animation: capCharPop 0.55s var(--ease-spring) both;
+  background: radial-gradient(ellipse, #cbb5ff75, transparent 67%);
 }
 
 @keyframes capCharPop {
@@ -1816,32 +1803,54 @@
 }
 
 .cap-showcase-character img {
+  grid-area: 1 / 1;
+  opacity: 0;
   width: 100%;
   height: auto;
   filter: drop-shadow(0 10px 9px rgb(45 33 58 / 18%));
+}
+
+.cap-showcase-character img.is-active {
+  opacity: 1;
+  animation: capCharPop .5s var(--ease-spring) both;
+}
+.cap-showcase-character img:is([src*="automation"], [src*="simulation"]) {
+  scale: 1.18;
 }
 
 @media (max-width: 980px) {
   .cap-bento {
     grid-template-columns: 1fr;
   }
+  .cap-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cap-tile { min-height: 110px; padding: 16px; gap: 12px; }
+  .cap-showcase { min-height: 380px; }
+}
+
+@media (max-width: 700px) {
+  .cap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .cap-tile { min-height: 96px; padding: 13px; border-radius: 16px; }
+  .cap-tile-title { font-size: .82rem; }
 }
 
 @media (max-width: 600px) {
   .cap-showcase-body {
     max-width: 100%;
   }
+  .cap-showcase { padding: 20px; }
+  .cap-showcase-icon { margin-bottom: 10px; width: 46px; height: 46px; }
+  .cap-showcase-title {
+    max-width: 55%;
+    min-height: 3.1em;
+    font-size: clamp(1.26rem, 5.4vw, 1.68rem);
+  }
   .cap-showcase-character {
-    position: static;
-    width: min(100%, 190px);
-    margin: 20px auto 0;
+    top: 18px;
+    right: 1%;
+    width: min(44%, 152px);
   }
-}
-
-@media (max-width: 520px) {
-  .cap-grid {
-    grid-template-columns: 1fr;
-  }
+  .cap-showcase-summary { margin-top: clamp(30px, 10vw, 46px); }
+  .cap-showcase-character img:is([src*="automation"], [src*="simulation"]) { scale: 1.04; }
 }
 
 /* ── Interactive Engineering Micro-Simulator (sergioaoun.com inspiration) ── */

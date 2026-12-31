@@ -1,5 +1,6 @@
 export interface Capability {
   id: string;
+  avatar: string;
   title: string;
   shortTitle: string;
   glyph: "starburst" | "square" | "clover" | "star4" | "pinwheel" | "atom";
@@ -11,6 +12,7 @@ export interface Capability {
 export const CAPABILITIES: Capability[] = [
   {
     id: "ai-cv",
+    avatar: "/images/opt/thapendra-ai-cv.webp",
     title: "AI & Computer Vision",
     shortTitle: "AI & COMPUTER VISION",
     glyph: "atom",
@@ -21,6 +23,7 @@ export const CAPABILITIES: Capability[] = [
   },
   {
     id: "fullstack",
+    avatar: "/images/opt/thapendra-coding.webp",
     title: "Full-Stack Web Apps",
     shortTitle: "FULL-STACK PRODUCTS",
     glyph: "starburst",
@@ -31,6 +34,7 @@ export const CAPABILITIES: Capability[] = [
   },
   {
     id: "automation",
+    avatar: "/images/opt/thapendra-automation.webp",
     title: "Automation & Chatbots",
     shortTitle: "AUTOMATION & AGENTS",
     glyph: "pinwheel",
@@ -41,6 +45,7 @@ export const CAPABILITIES: Capability[] = [
   },
   {
     id: "embedded",
+    avatar: "/images/opt/thapendra-embedded.webp",
     title: "Embedded AI & IoT",
     shortTitle: "EMBEDDED AI & IOT",
     glyph: "clover",
@@ -51,6 +56,7 @@ export const CAPABILITIES: Capability[] = [
   },
   {
     id: "simulation",
+    avatar: "/images/opt/thapendra-simulation.webp",
     title: "Simulation & Geo Data",
     shortTitle: "DIGITAL TWINS & GIS",
     glyph: "square",
@@ -61,6 +67,7 @@ export const CAPABILITIES: Capability[] = [
   },
   {
     id: "ux",
+    avatar: "/images/opt/thapendra-ux.webp",
     title: "UI Engineering & Perf",
     shortTitle: "PERFORMANCE & UX",
     glyph: "star4",

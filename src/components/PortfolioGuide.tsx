@@ -1,9 +1,20 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { challenge, pageCues, projects, stops, suggestLab, type Cue } from "../data/guide";
 import { CAPABILITIES } from "../data/capabilities";
 import { Pip } from "./Pip";
 import { useGuideFlight } from "./useGuideFlight";
+
+const tricks = [
+  { move: "hop", mark: "✦", line: "Boop received. Altitude gained." },
+  { move: "shimmy", mark: "♫", line: "Two left feet. Zero feet, actually." },
+  { move: "bow", mark: "♥", line: "A tiny bow for excellent taste." },
+  { move: "loop", mark: "✷", line: "Look, no propellers!" },
+  { move: "hop", mark: "⚡", line: "That tap just charged my battery." },
+  { move: "shimmy", mark: "♪", line: "My fans are humming in B flat." },
+  { move: "bow", mark: "✦", line: "Thapendra builds. I take the credit." },
+  { move: "loop", mark: "↻", line: "Back where I started. Nailed it." },
+];
 
 type Props = { hidden: boolean; scanning: boolean };
 
@@ -14,6 +25,16 @@ export function PortfolioGuide({ hidden, scanning }: Props) {
   const [interests, setInterests] = useState<string[]>([]);
   const [reaction, setReaction] = useState<Cue>();
 
+  const count = useRef(0);
+  const [tap, setTap] = useState(0);
+  const trick = tap ? tricks[(tap - 1) % tricks.length] : undefined;
+
+  useEffect(() => {
+    if (!tap) return;
+    const timer = window.setTimeout(() => setTap(0), 2900);
+    return () => window.clearTimeout(timer);
+  }, [tap]);
+
   function remember(id: string) {
     setInterests(prev => [id, ...prev.filter(item => item !== id)].slice(0, 4));
   }
@@ -23,6 +44,7 @@ export function PortfolioGuide({ hidden, scanning }: Props) {
   }, [pathname]);
 
   useEffect(() => {
+    setTap(0);
     setReaction(undefined);
     if (hidden || scanning) return;
     const target = document.getElementById(stop.id);
@@ -74,9 +96,18 @@ export function PortfolioGuide({ hidden, scanning }: Props) {
 
   return (
     <aside ref={guide} className="pip-guide no-print" data-stop={stop.id} data-look={cue.look} hidden={hidden} aria-label="Pip’s portfolio tour">
-      <div className="pip-float">
-        <Pip look={cue.look} />
-      </div>
+      <button className="pip-touch" type="button" aria-label="Give Pip a tap" title="Tap Pip"
+        onClick={() => setTap(++count.current)}>
+        <span className="pip-float">
+          <span key={tap} className="pip-gesture" data-move={trick?.move}>
+            <Pip look={cue.look} />
+            {trick && <span className="pip-pop" aria-hidden="true">{trick.mark}</span>}
+          </span>
+        </span>
+      </button>
+      <span role="status" className="pip-feedback">
+        {trick && <span key={tap} className="pip-caption pip-remark">{trick.line}</span>}
+      </span>
       {cue.lead && <span key={pathname + stop.id + cue.lead} className="pip-caption">
         <strong>{cue.lead}</strong>{" "}{cue.line}
       </span>}

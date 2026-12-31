@@ -112,7 +112,7 @@ export function createPuzzle(canvas: HTMLCanvasElement) {
     const duration = durations[i];
     steps.push({ move, start: cycle, duration, pieces });
     pieces = apply(pieces, move);
-    cycle += duration + (i === solve.length - 1 ? 1850 : i === moves.length - 1 ? 780 : 100);
+    cycle += duration;
   }
 
   steps.reverse();

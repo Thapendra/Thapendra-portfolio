@@ -10,6 +10,7 @@ import { MenuOverlay } from "./components/MenuOverlay";
 import { AvatarModal } from "./components/AvatarModal";
 import { PortfolioGuide } from "./components/PortfolioGuide";
 import { Footer } from "./components/Footer";
+import { PageTransition } from "./components/PageTransition";
 import { LaunchIntro } from "./components/LaunchIntro";
 import { VisionScanner } from "./components/VisionScanner";
 import { HomePage } from "./pages/HomePage";
@@ -25,13 +26,11 @@ const App = () => {
   const { pathname, hash, key } = useLocation();
   const navigate = useNavigate();
   const lenisRef = useRef<Lenis | null>(null);
-  const firstMountRef = useRef(true);
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [avatarOpen, setAvatarOpen] = useState(false);
   const [overLime, setOverLime] = useState(false);
   const [scanActive, setScanActive] = useState(false);
-  const [routeSweepKey, setRouteSweepKey] = useState(0);
   // Visitors can still play the intro from the menu or footer.
   const [showLaunch, setShowLaunch] = useState(false);
 
@@ -75,8 +74,7 @@ const App = () => {
     };
   }, []);
 
-  // FIX blank-page bug: synchronously reset Lenis + window scroll BEFORE browser paints the new route,
-  // refresh ScrollTrigger & Lenis dimensions after mount, and trigger smooth top-bar sweep!
+  // Settle the incoming route and pinned sections underneath the flight screen.
   useLayoutEffect(() => {
     setMenuOpen(false);
     setOverLime(false);
@@ -88,12 +86,6 @@ const App = () => {
       window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
       document.documentElement.scrollTop = 0;
       document.body.scrollTop = 0;
-    }
-
-    if (firstMountRef.current) {
-      firstMountRef.current = false;
-    } else {
-      setRouteSweepKey((k) => k + 1);
     }
 
     const rafId = requestAnimationFrame(() => {
@@ -198,13 +190,7 @@ const App = () => {
     <div className={`site-shell ${showLaunch ? "is-launching" : ""}`}>
       {showLaunch && <LaunchIntro onComplete={() => setShowLaunch(false)} />}
 
-      {routeSweepKey > 0 && (
-        <div
-          key={routeSweepKey}
-          className="route-progress is-running"
-          aria-hidden="true"
-        />
-      )}
+      <PageTransition />
 
       <PortfolioGuide hidden={showLaunch || menuOpen || avatarOpen} scanning={scanActive} />
       <CustomCursor />

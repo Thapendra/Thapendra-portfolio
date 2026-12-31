@@ -1,4 +1,4 @@
-/* A passive companion. Links, selection and touch gestures pass through Pip. */
+/* Only the robot itself is a hit target. Captions never block the page. */
 .pip-guide {
   position: fixed;
   inset: 0 auto auto 0;
@@ -12,6 +12,21 @@
 
 .pip-guide:not([data-pose]), .pip-guide[hidden] { display: none; }
 
+.pip-touch {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
+.pip-touch:focus-visible { outline: 3px solid var(--ink-lavender); }
+.pip-touch > * { pointer-events: none; }
+.pip-gesture, .pip-float { display: block; }
 .pip-float {
   rotate: var(--pip-bank, 0deg);
   filter: drop-shadow(0 6px 5px #0006);
@@ -77,6 +92,7 @@
 }
 
 .pip-guide[data-quiet] .pip-caption { display: none; }
+.pip-guide[data-quiet][data-side="left"] .pip-float { transform-origin: left; }
 
 @keyframes pipCaption {
   0%, 5%, 100% { opacity: 0; }
@@ -118,4 +134,67 @@
     padding: 4px 7px;
     font-size: 0.74rem;
   }
+}
+
+.pip-guide:has(.pip-remark) > .pip-caption { visibility: hidden; }
+.pip-guide .pip-feedback .pip-remark {
+  display: block;
+  animation: pipReply 2.9s both;
+  font-weight: 700;
+  background: var(--ink-lavender);
+  color: #151411;
+  text-wrap: balance;
+}
+.pip-guide[data-pose="flight"] .pip-remark { max-width: min(225px, 33vw); }
+.pip-guide[data-pose="palm"] .pip-remark {
+  right: 95%;
+  max-width: min(255px, 56vw);
+  rotate: -3deg;
+}
+.pip-guide[data-quiet]:has(.pip-remark) .pip-float { opacity: 1; scale: 1; }
+.pip-guide[data-quiet] .pip-gesture { transform-origin: center; }
+.pip-pop {
+  position: absolute;
+  top: -34%;
+  left: 25%;
+  font: 700 1.55rem/1 var(--display);
+  color: var(--signal);
+  text-shadow: 1px 2px #17151c, -1px -1px #17151c;
+}
+@keyframes pipReply {
+  0%, 100% { opacity: 0; }
+  5%, 90% { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pip-touch:hover .pip-float { scale: 1.09; }
+  .pip-gesture { position: relative; transform-origin: center bottom; }
+  .pip-gesture[data-move="hop"] { animation: pipHop .8s ease-in-out; }
+  .pip-gesture[data-move="bow"] { animation: pipBow .96s ease-in-out; }
+  .pip-gesture[data-move="shimmy"] { animation: pipShimmy .22s ease-in-out 4 alternate; }
+  .pip-gesture[data-move="loop"] { animation: pipLoop .82s cubic-bezier(.4,0,.15,1); transform-origin: center; }
+  .pip-pop { animation: pipPop 1.3s ease-out both; }
+}
+@keyframes pipHop {
+  16%, 74% { transform: scale(1.12,.82); }
+  44% { transform: translateY(-56%) rotate(14deg) scale(.95,1.1); }
+  88% { transform: translateY(-8%); }
+}
+@keyframes pipBow {
+  18% { transform: translateY(-10%) rotate(-9deg); }
+  48%, 62% { transform: rotate(-24deg) scaleY(.68); }
+  85% { transform: rotate(5deg); }
+}
+@keyframes pipShimmy {
+  0% { transform: rotate(-16deg) translateY(-6%); }
+  100% { transform: rotate(18deg) translateY(-14%); }
+}
+@keyframes pipLoop {
+  40% { transform: translateY(-46%) rotate(150deg); }
+  80% { transform: translateY(-5%) rotate(375deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes pipPop {
+  0% { scale: .2; opacity: 0; }
+  35% { scale: 1.35; opacity: 1; }
+  100% { translate: 0 -27px; scale: .7; opacity: 0; }
 }

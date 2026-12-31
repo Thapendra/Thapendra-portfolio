@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { CAPABILITIES } from "../data/capabilities";
-import { PROFILE } from "../data/profile";
 import { Glyph } from "./Glyphs";
 import { RevealBlock, RevealHeading } from "./RevealHeading";
 
@@ -21,7 +20,6 @@ export const CapabilitiesBento = () => {
         </RevealHeading>
 
         <RevealBlock className="cap-bento">
-          {/* Left 2×3 interactive selector grid */}
           <div className="cap-grid" role="tablist" aria-label="Engineering capabilities">
             {CAPABILITIES.map((cap, idx) => {
               const isActive = cap.id === active.id;
@@ -45,7 +43,6 @@ export const CapabilitiesBento = () => {
             })}
           </div>
 
-          {/* Capability details and seated avatar */}
           <div
             className="cap-showcase"
             role="tabpanel"
@@ -71,15 +68,19 @@ export const CapabilitiesBento = () => {
               </div>
             </div>
 
-            <div key={active.id} className="cap-showcase-character" aria-hidden="true">
-              <img
-                src="/images/opt/thapendra-coding.webp"
-                alt=""
-                width={1254}
-                height={1254}
-                loading="lazy"
-                title={PROFILE.fullName}
-              />
+            <div className="cap-showcase-character" aria-hidden="true">
+              {CAPABILITIES.map(cap => (
+                <img
+                  key={cap.id}
+                  className={cap.id === active.id ? "is-active" : ""}
+                  src={cap.avatar}
+                  alt=""
+                  width={1254}
+                  height={1254}
+                  loading="lazy"
+                  decoding="async"
+                />
+              ))}
             </div>
           </div>
         </RevealBlock>

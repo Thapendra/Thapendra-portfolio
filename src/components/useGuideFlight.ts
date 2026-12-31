@@ -63,7 +63,7 @@ export function useGuideFlight(path: string, suspended: boolean) {
           }
         }
         const readingAbout = stops[current].id === "about" && stats && stats.getBoundingClientRect().top < h * 0.9;
-        el.toggleAttribute("data-quiet", gameDock === 0 || !!readingAbout);
+        el.toggleAttribute("data-quiet", gameDock === 0 || !!readingAbout || stops[current].id === "capabilities");
         changed = false;
       }
 
