@@ -10,7 +10,7 @@ export const LabsPage = () => (
         <Link to="/" className="pill pill-outline pill-sm">
           ← Back home
         </Link>
-        <span className="mono-label">OPEN SOURCE &amp; AI</span>
+        <span className="mono-label">BLUEPRINTS &amp; CODE</span>
       </div>
 
       <RevealHeading as="h1">
@@ -18,8 +18,7 @@ export const LabsPage = () => (
       </RevealHeading>
 
       <p className="page-lead">
-        Starter templates, architectural experiments, and AI engineering sandboxes published to
-        test ideas fast and share useful patterns.
+        Explore my design for a document assistant and the code behind this portfolio.
       </p>
 
       <div className="labs-grid">
@@ -45,14 +44,11 @@ export const LabsPage = () => (
               ))}
             </div>
             <div className="lab-links">
-              <a
-                href={lab.repoUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="lab-link-btn"
-              >
-                GitHub ↗
-              </a>
+              {lab.repoUrl && (
+                <a href={lab.repoUrl} target="_blank" rel="noreferrer" className="lab-link-btn">
+                  GitHub ↗
+                </a>
+              )}
               {lab.demoUrl && (
                 <Link to={lab.demoUrl} className="lab-link-btn">
                   Live preview ↗

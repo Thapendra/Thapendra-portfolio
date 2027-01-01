@@ -30,7 +30,10 @@ export interface Project {
   category: string;
   categories: ProjectCategory[];
   year: string;
-  live: boolean;
+  status: string;
+  question: string;
+  contribution: string;
+  action: string;
   liveUrl?: string;
   repoUrl?: string;
   role: string;
@@ -67,8 +70,10 @@ export const PROJECTS: Project[] = [
     category: "Trading Journal · FinTech",
     categories: ["Featured", "Full-Stack", "Frontend", "Platforms"],
     year: "2026",
-    live: true,
-    repoUrl: "https://github.com/Thapendra/TheLongRun",
+    status: "Interactive example",
+    question: "How do you keep deposits out of trading profit?",
+    contribution: "I built a local-first trading journal that records cash transfers separately from closed trades.",
+    action: "Try the sample ledger",
     role: "Creator & Full Stack Engineer",
     context: "Personal Product · React 19 + Express 5 + IndexedDB",
     industry: "FinTech / Productivity",
@@ -127,8 +132,10 @@ export const PROJECTS: Project[] = [
     category: "AI · Computer Vision · 3D Twin",
     categories: ["Featured", "AI / CV", "Full-Stack", "Platforms", "Backend"],
     year: "2026",
-    live: true,
-    repoUrl: "https://github.com/Thapendra/TRAFFIQ",
+    status: "Traffic simulation",
+    question: "Could an ambulance get through sooner?",
+    contribution: "I built a traffic simulator that compares fixed signals with ambulance priority on the same route.",
+    action: "Compare signal strategies",
     role: "Creator & AI / Full Stack Engineer",
     context: "City Command · Hyderabad Digital Twin",
     industry: "Smart Cities / Mobility AI",
@@ -155,7 +162,7 @@ export const PROJECTS: Project[] = [
       {
         num: "01",
         title: "Emergency Command",
-        body: "120-second synthetic SUMO ambulance priority across J01–J09 with matched fixed-time baselines — 18/18 paired runs validated earlier passage.",
+        body: "I used paired 120-second SUMO scenarios across J01–J09 to compare ambulance priority with fixed-time signals.",
         accent: "lime",
         glyph: "starburst",
       },
@@ -176,7 +183,7 @@ export const PROJECTS: Project[] = [
       {
         num: "04",
         title: "Deterministic Replay",
-        body: "NEXUS & CORRIDOR engines passing 16,200 lane cross-checks with 15/15 shadow decisions deterministically reproduced, plus pytest & Playwright suites.",
+        body: "I replayed the same inputs to check whether the controller made the same decisions. I used pytest and Playwright to test the system.",
         accent: "lime",
         glyph: "star4",
       },
@@ -189,7 +196,10 @@ export const PROJECTS: Project[] = [
     category: "Robotics · Conversational AI",
     categories: ["Featured", "AI / CV", "Robotics & IoT"],
     year: "2025",
-    live: true,
+    status: "Robot prototype",
+    question: "Looking for a professor? Ask Guido.",
+    contribution: "I built the conversation flow that turns a visitor’s question into campus directions.",
+    action: "Read the case study",
     role: "AI & Robotics Developer",
     context: "Campus Assistant Prototype · VJIT Hyderabad",
     industry: "Robotics / Conversational AI",
@@ -267,7 +277,10 @@ export const PROJECTS: Project[] = [
     category: "Autonomous Systems · ADAS",
     categories: ["Featured", "AI / CV", "Robotics & IoT"],
     year: "2025",
-    live: true,
+    status: "System design",
+    question: "What can a campus vehicle see?",
+    contribution: "I connected camera-based obstacle detection to a ROS navigation pipeline for a campus vehicle.",
+    action: "Explore the vision pipeline",
     role: "AI & Embedded Systems Engineer",
     context: "Self-Driving Campus Mobility · < ₹1 Lakh Build",
     industry: "Autonomous Mobility / Embedded AI",
@@ -275,12 +288,12 @@ export const PROJECTS: Project[] = [
     image: "/images/opt/adas.webp",
     highlights: [
       "Engineering a self-driving campus vehicle using YOLOv8, ROS, and OpenCV",
-      "Developed real-time object detection + navigation pipeline; achieved 85%+ detection accuracy using YOLOv8",
+      "Developed real-time object detection + navigation pipeline using YOLOv8",
       "Designed mobile system for vehicle booking, tracking, and user interaction",
       "Optimized system for low-cost deployment (< ₹1 lakh)",
     ],
     summary:
-      "A low-cost self-driving campus vehicle (ADAS) engineered under ₹1 lakh using YOLOv8, ROS, and OpenCV — achieving 85%+ real-time detection accuracy with a companion mobile booking and tracking experience.",
+      "A low-cost self-driving campus vehicle (ADAS) engineered under ₹1 lakh using YOLOv8, ROS, and OpenCV, with mobile booking and tracking.",
     problem:
       "Commercial autonomous shuttles and ADAS kits cost tens of lakhs, keeping practical self-driving research and affordable campus last-mile mobility out of reach for student innovators.",
     solutionLead:
@@ -289,7 +302,7 @@ export const PROJECTS: Project[] = [
       {
         num: "01",
         title: "YOLOv8 + OpenCV Vision",
-        body: "Real-time object detection and perception pipeline achieving 85%+ detection accuracy on campus obstacles.",
+        body: "I used OpenCV to prepare camera frames and YOLOv8 to locate obstacles in the vehicle’s path.",
         accent: "lime",
         glyph: "square",
       },

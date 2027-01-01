@@ -9,6 +9,7 @@ import "./styles/pages.css";
 import "./styles/launch.css";
 import "./styles/gamify.css";
 import "./styles/guide.css";
+import "./styles/showcase.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

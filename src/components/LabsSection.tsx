@@ -9,7 +9,7 @@ export const LabsSection = () => {
       <div className="frame">
         <div className="section-meta-row">
           <span className="mono-label">05 / LABS &amp; EXPERIMENTS</span>
-          <span className="mono-label">OPEN SOURCE &amp; AI</span>
+          <span className="mono-label">BLUEPRINTS &amp; CODE</span>
         </div>
 
         <RevealHeading ariaLabel="Labs">
@@ -45,14 +45,11 @@ export const LabsSection = () => {
               </div>
 
               <div className="lab-links">
-                <a
-                  href={lab.repoUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="lab-link-btn"
-                >
-                  GitHub ↗
-                </a>
+                {lab.repoUrl && (
+                  <a href={lab.repoUrl} target="_blank" rel="noreferrer" className="lab-link-btn">
+                    GitHub ↗
+                  </a>
+                )}
                 {lab.demoUrl && (
                   <Link to={lab.demoUrl} className="lab-link-btn">
                     Live preview ↗

@@ -27,7 +27,7 @@ const LAYERS: ToggleLayer[] = [
     desc: "Lazy routes & compressed responsive assets",
     latencyDelta: -340,
     scoreDelta: 24,
-    note: "Initial media weight cut by 90%+ (like this site!).",
+    note: "Smaller downloads help the first view load sooner.",
   },
   {
     id: "cache",
@@ -97,6 +97,28 @@ const QUEST_SECONDS = 20;
 type QuestState = "idle" | "running" | "won" | "failed" | "timeout";
 
 export const PipelineSimulator = () => {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <section id="simulator" className="sim-section" aria-label="Engineering challenge">
+      <div className="frame">
+        <button type="button" className="quest-toggle" aria-expanded={open}
+          aria-controls="challenge-content" onClick={() => setOpen(!open)}>
+          <Glyph kind="bolt" size={36} />
+          <span>{open ? "Close the challenge" : "Try the engineering challenge"}</span>
+          <small className="mono-label">20 sec · Optional</small>
+          <span aria-hidden="true">{open ? "−" : "+"}</span>
+        </button>
+        <div id="challenge-content" hidden={!open}>
+          <p>Build a stack against the clock or use the untimed sandbox. Costs and scores are illustrative.</p>
+          {open && <StackChallenge />}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+const StackChallenge = () => {
   const [mode, setMode] = useState<"quest" | "sandbox">("quest");
 
   /* Sandbox state */
@@ -138,15 +160,7 @@ export const PipelineSimulator = () => {
   };
 
   const assignOption = (opt: QuestOption) => {
-    if (questState === "idle") {
-      setTimeLeft(QUEST_SECONDS);
-      setQuestState("running");
-    }
-    if (questState === "won" || questState === "failed" || questState === "timeout") {
-      setFailReason("");
-      setTimeLeft(QUEST_SECONDS);
-      setQuestState("running");
-    }
+    if (questState !== "running") return;
     setPicked((prev) => ({ ...prev, [opt.slot]: opt.id }));
   };
 
@@ -190,7 +204,7 @@ export const PipelineSimulator = () => {
 
     if (issues.length > 0) {
       setQuestState("failed");
-      setFailReason(`${issues.join(" · ")} — tweak a slot & redeploy!`);
+      setFailReason(`${issues.join(" · ")} — restart and try a different stack!`);
       return;
     }
     setWinTime(Number((QUEST_SECONDS - timeLeft).toFixed(1)));
@@ -237,8 +251,7 @@ export const PipelineSimulator = () => {
       : "SHIPPED ✓";
 
   return (
-    <section id="simulator" data-challenge={mode === "sandbox" ? mode : questState} className="sim-section" aria-label="Interactive engineering simulator and stack quest">
-      <div className="frame">
+    <div data-challenge={mode === "sandbox" ? mode : questState}>
         <RevealBlock className="sim-card">
           <div className="sim-mode-bar">
             <div className="sim-mode-tabs" role="tablist" aria-label="Simulator mode">
@@ -256,7 +269,7 @@ export const PipelineSimulator = () => {
                 role="tab"
                 aria-selected={mode === "sandbox"}
                 className={`sim-mode-tab ${mode === "sandbox" ? "is-active" : ""}`}
-                onClick={() => setMode("sandbox")}
+                onClick={() => { setMode("sandbox"); setQuestState("idle"); setPicked({}); setTimeLeft(QUEST_SECONDS); }}
               >
                 SANDBOX
               </button>
@@ -267,7 +280,7 @@ export const PipelineSimulator = () => {
                 className={`quest-timer-pill ${
                   questState === "running" && timeLeft <= 5 ? "is-urgent" : ""
                 }`}
-                aria-live="polite"
+                role="timer"
               >
                 <span className="status-dot" />
                 <span>{timeLeft.toFixed(1)}s</span>
@@ -296,9 +309,9 @@ export const PipelineSimulator = () => {
               </div>
 
               <p className="quest-brief">
-                Mission: Ship a real-time campus AI web app under{" "}
+                Press Start, then pick a stack for a campus AI app with a{" "}
                 <strong>₹1,00,000 budget</strong>, <strong>≤ 250ms latency</strong>, and{" "}
-                <strong>≥ 85% accuracy</strong>. Drag any chip into its slot — or just click it!
+                <strong>≥ 85% accuracy</strong>. Drag or tap a chip for each slot.
               </p>
 
               {/* Live constraint gauges */}
@@ -418,13 +431,10 @@ export const PipelineSimulator = () => {
                         <button
                           key={opt.id}
                           type="button"
-                          draggable
+                          disabled={questState !== "running"}
+                          draggable={questState === "running"}
                           onDragStart={(e) => {
                             e.dataTransfer.setData("text/plain", opt.id);
-                            if (questState === "idle") {
-                              setTimeLeft(QUEST_SECONDS);
-                              setQuestState("running");
-                            }
                           }}
                           onClick={() => assignOption(opt)}
                           className={`quest-chip ${active ? "is-selected" : ""}`}
@@ -447,7 +457,7 @@ export const PipelineSimulator = () => {
                   type="button"
                   className="pill pill-signal"
                   onClick={deployQuest}
-                  disabled={questMetrics.filledCount < 4 && questState !== "idle"}
+                  disabled={questMetrics.filledCount < 4 || questState !== "running"}
                 >
                   Deploy Build ↗
                 </button>
@@ -533,7 +543,6 @@ export const PipelineSimulator = () => {
             </div>
           )}
         </RevealBlock>
-      </div>
-    </section>
+    </div>
   );
 };

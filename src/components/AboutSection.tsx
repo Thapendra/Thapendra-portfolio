@@ -9,7 +9,7 @@ export const AboutSection = () => {
     <section id="about" className="about-section">
       <div className="frame">
         <div className="section-meta-row">
-          <span className="mono-label">02 / ABOUT</span>
+          <span className="mono-label">03 / ABOUT</span>
           <span className="mono-label">{PROFILE.education}</span>
         </div>
 
@@ -31,7 +31,7 @@ export const AboutSection = () => {
               >
                 <div className="receipt-head">
                   <strong>{PROFILE.brandWord.toUpperCase()}.DEV</strong>
-                  <span>#002026</span>
+                  <span>#00{new Date().getFullYear()}</span>
                 </div>
                 <div className="receipt-dash" />
                 <div className="receipt-row">
@@ -71,7 +71,7 @@ export const AboutSection = () => {
           <div className="about-prose-col">
             <RevealBlock>
               <p className="about-lead">
-                I study artificial intelligence at <strong>Vidya Jyothi Institute of Technology</strong> in Hyderabad.
+                Sometimes the bug is in my code. Sometimes it’s a loose wire. I study artificial intelligence at <strong>Vidya Jyothi Institute of Technology</strong> in Hyderabad.
                 My campus is also where I build and test robots.
               </p>
               <p className="about-body">

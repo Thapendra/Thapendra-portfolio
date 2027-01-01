@@ -24,10 +24,11 @@ export const ProjectGrid = ({ projects, heading: Title = "h2" }: ProjectGridProp
             <Title>{project.title}</Title>
             <span className="archive-arrow" aria-hidden="true">↗</span>
           </div>
-          <p className="archive-sub">{project.subtitle}</p>
+          <strong className="archive-question">{project.question}</strong>
+          <p className="archive-sub">{project.contribution}</p>
           <div className="archive-tags">
-            <span>{project.year}</span>
-            <span>{project.category}</span>
+            <span>{project.status}</span>
+            <span>{project.action} ↗</span>
           </div>
         </div>
       </Link>

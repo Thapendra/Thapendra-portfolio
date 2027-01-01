@@ -2,11 +2,7 @@ import { Link } from "react-router-dom";
 import { PROFILE } from "../data/profile";
 import { PROJECTS } from "../data/projects";
 
-/**
- * Full printable CV synced directly from Thapendra Donepudi's PDF resume.
- * Projects section displays only the two active portfolio projects:
- * The Long Run and TRAFFIQ V2.1.
- */
+
 export const ResumePage = () => {
   return (
     <section className="page-section resume-page">
@@ -84,16 +80,9 @@ export const ResumePage = () => {
                 <div className="resume-entry-top">
                   <strong>
                     {p.title}{" "}
-                    {p.repoUrl && (
-                      <a
-                        href={p.repoUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="resume-inline-link"
-                      >
-                        GitHub ↗
-                      </a>
-                    )}
+                    <Link to={`/work/${p.slug}`} className="resume-inline-link no-print">
+                      Case study ↗
+                    </Link>
                   </strong>
                   <span>
                     {p.category} · {p.year}

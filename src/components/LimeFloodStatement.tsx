@@ -17,7 +17,7 @@ export const LimeFloodStatement = ({ onLimeActive }: LimeFloodStatementProps) =>
     if (!section) return;
 
     const media = gsap.matchMedia(section);
-    media.add("(prefers-reduced-motion: no-preference)", () => {
+    media.add("(min-width: 961px) and (prefers-reduced-motion: no-preference)", () => {
       const tl = gsap.timeline({
         scrollTrigger: {
           id: "why",
@@ -41,7 +41,7 @@ export const LimeFloodStatement = ({ onLimeActive }: LimeFloodStatementProps) =>
         .from(".flood-kick", { scale: 0.68, rotation: 5, duration: 0.14, ease: "back.out(1.7)" }, 0.31)
         .from(".flood-rays", { scale: 0, duration: 0.1 }, 0.45)
         .from(".flood-code", { scale: 0.86, duration: 0.2, ease: "back.out(2)" }, 0.48)
-        .from(".flood-underline", { scaleX: 0, duration: 0.16 }, 0.6)
+        .from(".flood-underline", { scaleX: 0, duration: 0.22, ease: "none" }, 0.49)
         .from(".flood-wheel", { xPercent: -32, opacity: 0, duration: 0.22 }, 0.64)
         .from(".wheel-rim", { rotation: -110, transformOrigin: "50% 50%", duration: 0.24 }, 0.64)
         .fromTo(".flood-prop-coffee", { yPercent: 20, rotation: -14 },

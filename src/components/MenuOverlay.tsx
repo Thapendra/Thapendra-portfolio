@@ -17,7 +17,8 @@ const MENU_ITEMS: { label: string; to: string; glyph: GlyphKind; hash?: string }
   { label: "CAPABILITIES", to: "/", hash: "#capabilities", glyph: "starburst" },
   { label: "ABOUT", to: "/", hash: "#about", glyph: "square" },
   { label: "LABS", to: "/labs", glyph: "clover" },
-  { label: "INQUIRE", to: "/inquire", glyph: "pinwheel" },
+  { label: "RÉSUMÉ", to: "/resume", glyph: "arcs" },
+  { label: "LET’S TALK", to: "/inquire", glyph: "pinwheel" },
 ];
 
 export const MenuOverlay = ({
@@ -159,7 +160,7 @@ export const MenuOverlay = ({
               }}
               tabIndex={open ? 0 : -1}
             >
-              Let&apos;s build it
+              Let’s talk
             </button>
           </div>
         </div>

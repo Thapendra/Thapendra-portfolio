@@ -11,21 +11,21 @@ const trail = "M 304 93 C 390 46 494 312 553 176 C 607 51 387 110 484 199 Q 568 
 
 export function PageTransition() {
   const { key, pathname, hash } = useLocation();
-  const previous = useRef(key);
+  const previous = useRef(pathname);
   const [active, setActive] = useState<string>();
   const destination = pages[hash]
     ?? PROJECTS.find(p => "/work/" + p.slug === pathname)?.title
     ?? pages[pathname] ?? "Home";
 
   useLayoutEffect(() => {
-    if (previous.current === key) return;
-    previous.current = key;
+    if (previous.current === pathname) return;
+    previous.current = pathname;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     setActive(key);
     // Fallback if the browser cancels the reveal animation.
     const timer = window.setTimeout(() => setActive(undefined), 2300);
     return () => window.clearTimeout(timer);
-  }, [key]);
+  }, [pathname, key]);
 
   if (active !== key) return null;
 

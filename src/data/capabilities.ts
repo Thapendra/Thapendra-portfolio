@@ -1,5 +1,6 @@
 export interface Capability {
   id: string;
+  evidence: { href: string; label: string };
   avatar: string;
   title: string;
   shortTitle: string;
@@ -12,6 +13,7 @@ export interface Capability {
 export const CAPABILITIES: Capability[] = [
   {
     id: "ai-cv",
+    evidence: { href: "/work/traffiq#vision", label: "Explore traffic vision" },
     avatar: "/images/opt/thapendra-ai-cv.webp",
     title: "AI & Computer Vision",
     shortTitle: "AI & COMPUTER VISION",
@@ -23,6 +25,7 @@ export const CAPABILITIES: Capability[] = [
   },
   {
     id: "fullstack",
+    evidence: { href: "/work/the-long-run", label: "Try the sample ledger" },
     avatar: "/images/opt/thapendra-coding.webp",
     title: "Full-Stack Web Apps",
     shortTitle: "FULL-STACK PRODUCTS",
@@ -34,6 +37,7 @@ export const CAPABILITIES: Capability[] = [
   },
   {
     id: "automation",
+    evidence: { href: "/work/guido", label: "See how Guido answers" },
     avatar: "/images/opt/thapendra-automation.webp",
     title: "Automation & Chatbots",
     shortTitle: "AUTOMATION & AGENTS",
@@ -45,6 +49,7 @@ export const CAPABILITIES: Capability[] = [
   },
   {
     id: "embedded",
+    evidence: { href: "/work/adas-campus-vehicle", label: "Trace the camera pipeline" },
     avatar: "/images/opt/thapendra-embedded.webp",
     title: "Embedded AI & IoT",
     shortTitle: "EMBEDDED AI & IOT",
@@ -56,6 +61,7 @@ export const CAPABILITIES: Capability[] = [
   },
   {
     id: "simulation",
+    evidence: { href: "/work/traffiq", label: "Compare signal strategies" },
     avatar: "/images/opt/thapendra-simulation.webp",
     title: "Simulation & Geo Data",
     shortTitle: "DIGITAL TWINS & GIS",
@@ -67,6 +73,7 @@ export const CAPABILITIES: Capability[] = [
   },
   {
     id: "ux",
+    evidence: { href: "https://github.com/Thapendra/Thapendra-portfolio", label: "Explore this site’s code" },
     avatar: "/images/opt/thapendra-ux.webp",
     title: "UI Engineering & Perf",
     shortTitle: "PERFORMANCE & UX",

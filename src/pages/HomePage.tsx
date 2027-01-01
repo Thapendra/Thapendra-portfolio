@@ -23,14 +23,14 @@ export const HomePage = ({ onOpenAvatar, onLimeActive }: HomePageProps) => (
     <WavyMarquee />
     <LimeFloodStatement onLimeActive={onLimeActive} />
     <Divider />
-    <AboutSection />
-    <Divider />
     <CapabilitiesBento />
     <Divider />
-    <PipelineSimulator />
+    <AboutSection />
     <TechMarquee />
     <Divider />
     <CareerTimeline />
+    <Divider />
+    <PipelineSimulator />
     <Divider />
     <LabsSection />
   </>

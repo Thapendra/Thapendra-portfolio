@@ -135,7 +135,7 @@ export const LaunchIntro = ({ onComplete }: LaunchIntroProps) => {
               {padded}
             </div>
             <p className="launch-sub">
-              {PROFILE.fullName.toUpperCase()} — PORTFOLIO 2026
+              {PROFILE.fullName.toUpperCase()} — PORTFOLIO {new Date().getFullYear()}
             </p>
           </div>
 

@@ -120,18 +120,18 @@ export const Hero = ({ onOpenAvatar }: { onOpenAvatar: () => void }) => {
           <HeroHeading />
 
           <p className="hero-say">
-            I’m an AI engineer in Hyderabad. Sometimes the bug is in my code. Sometimes it’s a loose wire.
+            I’m an <strong>AI and full-stack engineer</strong> in Hyderabad. I built a campus guide robot and a traffic simulator to test how ambulances could get through sooner.
           </p>
 
           <div className="hero-actions">
             <a href="#work" className="pill pill-bone pill-nested">
               <span>See my work</span>
               <span className="pill-nested-arrow" aria-hidden="true">
-                ↗
+                ↓
               </span>
             </a>
-            <Link to="/inquire" className="pill pill-outline">
-              Say hello
+            <Link to="/resume" className="pill pill-outline">
+              View résumé <span aria-hidden="true">↗</span>
             </Link>
           </div>
 

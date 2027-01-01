@@ -21,6 +21,24 @@ type Props = { hidden: boolean; scanning: boolean; voiceEnabled: boolean };
 
 export function PortfolioGuide({ hidden, scanning, voiceEnabled }: Props) {
   const { pathname, key } = useLocation();
+  const [playing, setPlaying] = useState(false);
+  const [editing, setEditing] = useState(false);
+  useEffect(() => {
+    setPlaying(false);
+    setEditing(false);
+    const mediaChanged = () => setPlaying(Array.from(document.querySelectorAll<HTMLVideoElement>("main video")).some(v => !v.paused && !v.ended));
+    const focusChanged = () => setEditing(!!document.activeElement?.matches(".madlibs-card input, .madlibs-card select"));
+    document.addEventListener("play", mediaChanged, true);
+    document.addEventListener("pause", mediaChanged, true);
+    document.addEventListener("focusin", focusChanged);
+    document.addEventListener("focusout", focusChanged);
+    return () => {
+      document.removeEventListener("play", mediaChanged, true);
+      document.removeEventListener("pause", mediaChanged, true);
+      document.removeEventListener("focusin", focusChanged);
+      document.removeEventListener("focusout", focusChanged);
+    };
+  }, [pathname]);
   const { guide, section } = useGuideFlight(pathname, hidden);
   const stop = stops[section];
   const [interests, setInterests] = useState<string[]>([]);
@@ -55,11 +73,11 @@ export function PortfolioGuide({ hidden, scanning, voiceEnabled }: Props) {
         if (skill) {
           remember(skill.id);
           setReaction({ look: "lab", lead: skill.title + ".", line: "Look for " + skill.deliverables.slice(0, 2).join(" and ") + "." });
-        } else setReaction(challenge[target.dataset.challenge ?? ""]);
+        } else setReaction(challenge[target.querySelector<HTMLElement>("[data-challenge]")?.dataset.challenge ?? ""]);
       };
       if (stop.id === "simulator") react();
       const observer = new MutationObserver(react);
-      observer.observe(target, { attributeFilter: ["data-challenge", "data-skill"] });
+      observer.observe(target, { attributeFilter: ["data-challenge", "data-skill", "aria-expanded"], subtree: true });
       return () => observer.disconnect();
     }
     if (stop.id !== "work" && (pathname !== "/work" || stop.id !== "top")) return;
@@ -67,7 +85,7 @@ export function PortfolioGuide({ hidden, scanning, voiceEnabled }: Props) {
     // Skip pass-through hovers while the page is moving.
     let delay: number;
     const notice = (e: Event) => {
-      const card = e.target instanceof Element && e.target.closest<HTMLAnchorElement>(".archive-card");
+      const card = e.target instanceof Element && e.target.closest<HTMLAnchorElement>(".archive-card, .feature a[href^='/work/']");
       if (!card) return;
       const slug = card.pathname.slice(6);
       window.clearTimeout(delay);
@@ -95,7 +113,7 @@ export function PortfolioGuide({ hidden, scanning, voiceEnabled }: Props) {
   const cue: Cue = scanning ? { look: "pilot", lead: "Scanner on.", line: "Move over an object to identify it." }
     : reaction ?? recommendation ?? (stop.id === "contact" ? stop : route ?? stop);
   const scene = key + stop.id + cue.lead + cue.line;
-  const voice = usePipSpeech(voiceEnabled && !hidden, scene);
+  const voice = usePipSpeech(voiceEnabled && !hidden && !playing && !editing, scene);
 
   function tapPip() {
     const next = ++count.current;
@@ -104,7 +122,7 @@ export function PortfolioGuide({ hidden, scanning, voiceEnabled }: Props) {
   }
 
   return (
-    <aside ref={guide} className="pip-guide no-print" data-stop={stop.id} data-look={cue.look} data-speaking={voice.speaking} hidden={hidden} aria-label="Pip’s portfolio tour">
+    <aside ref={guide} className="pip-guide no-print" data-stop={stop.id} data-look={cue.look} data-speaking={voice.speaking} data-busy={playing || editing} data-inquiry={pathname === "/inquire"} hidden={hidden} aria-label="Pip’s portfolio tour">
       <button className="pip-touch" type="button" aria-label="Give Pip a tap" title="Tap Pip"
         onClick={tapPip}>
         <span className="pip-float">

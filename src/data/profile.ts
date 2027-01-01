@@ -171,14 +171,14 @@ export const PROFILE: Profile = {
   ],
   stats: [
     { value: "6+", label: "AI & IOT SYSTEMS", glyph: "arcs" },
-    { value: "4", label: "FEATURED PROJECTS", glyph: "dots" },
+    { value: "4", label: "PROJECTS TO EXPLORE", glyph: "dots" },
     { value: "2023", label: "BTECH AI · VJIT HYD", glyph: "star4" },
   ],
   proofPills: [
     { label: "Python & AI/ML", count: "YOLOv8 · OpenCV" },
     { label: "React & Next.js", count: "TypeScript" },
     { label: "Node · Flask · FastAPI", count: "REST / Webhooks" },
-    { label: "n8n Automation", count: "100+ leads/day" },
+    { label: "n8n Automation", count: "Webhooks · APIs" },
     { label: "Roboflow & QGIS", count: "Vision & Geo" },
     { label: "MongoDB & SQL", count: "Databases" },
   ],

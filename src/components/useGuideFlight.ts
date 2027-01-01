@@ -17,8 +17,15 @@ export function useGuideFlight(path: string, suspended: boolean) {
     const el = guide.current;
     if (!el || suspended) return;
     const palm = document.querySelector<HTMLElement>(".hero-palm");
+    const dock = document.querySelector(".inquiry-dock");
+    const walkthrough = document.querySelector(".case-dock");
     const stats = document.querySelector(".stats-wrapper");
     const sections = stops.map(s => document.getElementById(s.id));
+    // Keep Pip clear of actions that remain interactive while the guide moves.
+    const protectedAreas = document.querySelectorAll(
+      ".preview-controls, .work-section .section-meta-row, .work-title, .feature-info, .lab-proof, .demo-reel, " +
+      ".case-actions, .cap-showcase .example-link, .quest-toggle, .case-control-bar, .archive-tags"
+    );
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
     let current = -1;
@@ -30,6 +37,7 @@ export function useGuideFlight(path: string, suspended: boolean) {
     let lean = 0;
     let changed = true;
     let gameDock: number | undefined;
+    let clearances: DOMRect[] = [];
 
     const update = (now: number) => {
       frame = 0;
@@ -63,7 +71,10 @@ export function useGuideFlight(path: string, suspended: boolean) {
           }
         }
         const readingAbout = stops[current].id === "about" && stats && stats.getBoundingClientRect().top < h * 0.9;
-        el.toggleAttribute("data-quiet", gameDock === 0 || !!readingAbout || stops[current].id === "capabilities");
+        const collapsed = stops[current].id === "simulator" && !sections[current]?.querySelector("[data-challenge]");
+        el.toggleAttribute("data-quiet", collapsed || gameDock === 0 || !!readingAbout || stops[current].id === "capabilities");
+        clearances = Array.from(protectedAreas, node => node.getBoundingClientRect())
+          .filter(box => box.width && box.bottom > 0 && box.top < h);
         changed = false;
       }
 
@@ -94,8 +105,23 @@ export function useGuideFlight(path: string, suspended: boolean) {
       const lift = reduced.matches ? 0 : window.scrollY;
       const y = mix(start ? start.top + start.height / 2 + lift : yDock, yDock, flight);
       const arc = Math.sin(flight * Math.PI);
-      const cx = Math.min(w - diameter / 2 - 4, x - arc * (mobile ? 20 : 46));
-      const cy = Math.min(h - diameter / 2 - 6, y - arc * (mobile ? 18 : 54));
+      const anchor = current === 0 && (dock ?? (mobile ? walkthrough : null))?.getBoundingClientRect();
+      const cx = anchor ? anchor.right - diameter / 2 : Math.min(w - diameter / 2 - 4, x - arc * (mobile ? 20 : 46));
+      let cy = anchor ? anchor.top + anchor.height / 2 : Math.min(h - diameter / 2 - 6, y - arc * (mobile ? 18 : 54));
+      let noRoom = false;
+      if (!anchor && flight === 1 && clearances.length) {
+        const space = diameter / 2 + 18;
+        const safe = (center: number) => center >= 100 + space && center <= h - space &&
+          clearances.every(box => box.right < cx - 305 || box.left > cx + 305 ||
+            center < box.top - space || center > box.bottom + space);
+        if (!safe(cy)) {
+          const options = clearances.flatMap(box => [box.top - space - 1, box.bottom + space + 1]);
+          const nearest = options.filter(safe).sort((a, b) => Math.abs(a - cy) - Math.abs(b - cy))[0];
+          noRoom = nearest === undefined;
+          cy = nearest ?? cy;
+        }
+      }
+      el.toggleAttribute("data-offscreen", noRoom || (!!anchor && cy < 108));
       el.style.transform = `translate3d(${cx - diameter / 2}px,${cy - diameter / 2}px,0)`;
       el.style.width = diameter + "px";
       el.style.setProperty("--pip-bank", (t > 0.5 ? -lean : lean) + "deg");
@@ -115,6 +141,7 @@ export function useGuideFlight(path: string, suspended: boolean) {
     reduced.addEventListener("change", schedule);
     update(performance.now());
     return () => {
+      el.removeAttribute("data-offscreen");
       observer.disconnect();
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);

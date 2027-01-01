@@ -201,7 +201,7 @@ export const Footer = ({
 
       <div className="frame footer-utility">
         <span>
-          © 2026 {PROFILE.brandWord.toUpperCase()}
+          © {new Date().getFullYear()} {PROFILE.brandWord.toUpperCase()}
           {PROFILE.brandTld.toUpperCase()}
         </span>
         <span>

@@ -71,7 +71,7 @@ export function usePipSpeech(enabled: boolean, scene: string) {
     window.clearTimeout(timer.current);
     const read = () => {
       if (!caption.isConnected || !caption.getClientRects().length || document.hidden) return;
-      if (getComputedStyle(caption).visibility === "visible") say(caption.textContent?.trim() ?? "");
+      if (!caption.closest("[data-offscreen]") && getComputedStyle(caption).visibility === "visible") say(caption.textContent?.trim() ?? "");
     };
     timer.current = window.setTimeout(read, 380);
   }

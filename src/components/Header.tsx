@@ -98,7 +98,7 @@ export const Header = ({
           )}
 
           <Link to="/inquire" className="pill pill-signal pill-pulse header-cta">
-            Let&apos;s build it
+            Let’s talk
           </Link>
 
           <button

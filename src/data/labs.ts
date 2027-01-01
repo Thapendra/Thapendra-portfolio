@@ -5,7 +5,7 @@ export interface LabItem {
   summary: string;
   stack: string[];
   accent: "lime" | "dark";
-  repoUrl: string;
+  repoUrl?: string;
   demoUrl?: string;
 }
 
@@ -13,12 +13,11 @@ export const LABS: LabItem[] = [
   {
     slug: "ai-rag-starter",
     title: "AI Document Q&A Starter",
-    badge: "AI Experiment",
+    badge: "Workflow blueprint",
     summary:
       "Lightweight RAG workflow blueprint pairing chunking, vector retrieval, and streaming responses inside a clean TypeScript + Python setup.",
     stack: ["Python", "TypeScript", "LLM APIs", "RAG"],
     accent: "dark",
-    repoUrl: "https://github.com/Thapendra",
   },
   {
     slug: "motion-portfolio-kit",
@@ -28,7 +27,7 @@ export const LABS: LabItem[] = [
       "The exact design system powering this site — drafting rails, Lenis smooth scroll, ScrollTrigger acid-lime flood, and zero-bloat WebP assets.",
     stack: ["React", "Vite", "Lenis", "GSAP", "CSS Tokens"],
     accent: "lime",
-    repoUrl: "https://github.com/Thapendra",
+    repoUrl: "https://github.com/Thapendra/Thapendra-portfolio",
     demoUrl: "/",
   },
 ];

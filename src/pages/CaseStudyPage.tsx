@@ -1,6 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { PROJECTS } from "../data/projects";
-import { Glyph, StampBadge } from "../components/Glyphs";
+import { ProjectEvidence, VisionExample } from "../components/ProjectEvidence";
+import { Glyph } from "../components/Glyphs";
 import { RevealBlock, RevealHeading } from "../components/RevealHeading";
 import { Divider } from "../components/DraftingFrame";
 
@@ -24,7 +25,8 @@ export const CaseStudyPage = () => {
     );
   }
 
-  const prev = PROJECTS[(idx - 1 + PROJECTS.length) % PROJECTS.length];
+  const discuss = `/inquire?intent=role&project=${project.slug}`;
+  const previous = PROJECTS[(idx + PROJECTS.length - 1) % PROJECTS.length];
   const next = PROJECTS[(idx + 1) % PROJECTS.length];
 
   return (
@@ -37,58 +39,18 @@ export const CaseStudyPage = () => {
           <span className="mono-label">
             CASE 0{idx + 1} / 0{PROJECTS.length}
           </span>
-          <div className="case-prev-next">
-            <Link to={`/work/${prev.slug}`} className="pill pill-outline pill-sm">
-              ← {prev.title}
-            </Link>
-            <Link to={`/work/${next.slug}`} className="pill pill-outline pill-sm">
-              {next.title} →
-            </Link>
-          </div>
+          <Link to={discuss} className="pill pill-outline pill-sm">Discuss a role ↗</Link>
         </div>
 
         <div className="case-eyebrow-row">
-          <span className="case-subtitle">{project.subtitle}</span>
-          <div className="case-pills">
-            {project.liveUrl && (
-              <span className="menu-pill">
-                <span className="status-dot" />
-                Production
-              </span>
-            )}
-            <span className="menu-pill">{project.year}</span>
-            <span className="menu-pill">{project.category}</span>
-          </div>
+          <span className="evidence-tag">{project.status}</span>
+          <span className="mono-label">{project.role}</span>
         </div>
-
-        <RevealHeading as="h1" className="case-h1">
-          {project.title}
-        </RevealHeading>
-
-        <div className="case-hero-row">
-          <p className="case-summary">{project.summary}</p>
-          <div className="case-stamp">
-            <StampBadge
-              id={`case-stamp-${project.slug}`}
-              text={
-                project.liveUrl
-                  ? "VISIT LIVE SITE  •  SEE IT IN ACTION  •  "
-                  : project.repoUrl
-                  ? "VIEW ON GITHUB  •  SOURCE REPO  •  "
-                  : "DISCUSS THIS BUILD  •  LET'S TALK  •  "
-              }
-              href={project.liveUrl ?? project.repoUrl ?? "/inquire"}
-              size={128}
-              label={
-                project.liveUrl
-                  ? `Visit ${project.title}`
-                  : project.repoUrl
-                  ? `Open ${project.title} on GitHub`
-                  : "Inquire about this project"
-              }
-            />
-          </div>
-        </div>
+        <RevealHeading as="h1" className="case-h1">{project.title}</RevealHeading>
+        <p className="case-pitch">{project.contribution}</p>
+        <div className="case-dock" aria-hidden="true" />
+        <ProjectEvidence project={project} />
+        {project.slug === "traffiq" && <VisionExample />}
 
         {/* 5-column hairline metadata strip (JAB.DEV signature) */}
         <div className="case-meta-strip">
@@ -109,32 +71,9 @@ export const CaseStudyPage = () => {
             <strong>{project.industry}</strong>
           </div>
           <div>
-            <span className="mono-label">LINKS</span>
-            {project.repoUrl ? (
-              <a
-                href={project.repoUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="case-meta-link"
-              >
-                GitHub Repo ↗
-              </a>
-            ) : (
-              <Link to="/inquire" className="case-meta-link">
-                Ask for walkthrough ↗
-              </Link>
-            )}
+            <span className="mono-label">PREVIOUS CASE</span>
+            <Link to={`/work/${previous.slug}`} className="case-meta-link">← {previous.title}</Link>
           </div>
-        </div>
-
-        <div className="case-hero-media">
-          <img
-            src={project.image}
-            alt={`${project.title} interface preview`}
-            width={1400}
-            height={763}
-            fetchPriority="high"
-          />
         </div>
       </div>
 
@@ -176,43 +115,29 @@ export const CaseStudyPage = () => {
         </div>
       </div>
 
-      {(project.video || (project.gallery && project.gallery.length > 0)) && (
+      {project.gallery && project.gallery.length > 0 && (
         <>
           <Divider />
           <div className="frame case-body-section">
             <div className="case-media-head">
-              <span className="mono-label">03 / DEMO REEL &amp; GALLERY</span>
+              <span className="mono-label">03 / WALKTHROUGH</span>
               <h2>See {project.title} in action</h2>
             </div>
 
-            {project.video && (
-              <div className="case-video-frame">
-                <video
-                  src={project.video}
-                  poster={project.videoPoster ?? project.image}
-                  controls
-                  playsInline
-                  preload="none"
-                />
-              </div>
-            )}
-
-            {project.gallery && project.gallery.length > 0 && (
-              <div className="case-gallery-grid">
-                {project.gallery.map((item) => (
-                  <figure key={item.src} className="case-gallery-card">
-                    <img
-                      src={item.src}
-                      alt={item.caption}
-                      width={item.width}
-                      height={item.height}
-                      loading="lazy"
-                    />
-                    <figcaption className="mono-label">{item.caption}</figcaption>
-                  </figure>
-                ))}
-              </div>
-            )}
+            <div className="case-gallery-grid">
+              {project.gallery.map((item) => (
+                <figure key={item.src} className="case-gallery-card">
+                  <img
+                    src={item.src}
+                    alt={item.caption}
+                    width={item.width}
+                    height={item.height}
+                    loading="lazy"
+                  />
+                  <figcaption className="mono-label">{item.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
           </div>
         </>
       )}
@@ -238,6 +163,10 @@ export const CaseStudyPage = () => {
       <Divider />
 
       <div className="frame case-next-banner">
+        <div className="case-actions">
+          <Link className="pill pill-signal" to={discuss}>Discuss a role ↗</Link>
+          <Link className="pill pill-outline" to="/resume">View résumé</Link>
+        </div>
         <span className="mono-label">NEXT PROJECT</span>
         <Link to={`/work/${next.slug}`} className="case-next-link">
           <span>{next.title}</span>

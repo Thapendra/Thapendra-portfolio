@@ -9,10 +9,10 @@ export const stops = [
   { id: "top", look: "plain", lead: "Beep boop! I’m Pip.", line: "Tap me!" },
   { id: "work", look: "builder", lead: "Hard hat on.", line: "Pick a project. I supervised both." },
   { id: "why", look: "dj", lead: "Wait for the wheel.", line: "That’s my cue to roll." },
-  { id: "about", look: "plain", lead: "Meet my human.", line: "Check the receipt for his specs." },
   { id: "capabilities", look: "lab", lead: "Lab goggles on.", line: "Pick a tile to see what he builds." },
-  { id: "simulator", look: "pilot", lead: "20 seconds.", line: "Pick one part per column." },
+  { id: "about", look: "plain", lead: "Meet my human.", line: "Check the receipt for his specs." },
   { id: "career", look: "grad", lead: "Class is in.", line: "Here’s how he got into AI." },
+  { id: "simulator", look: "pilot", lead: "20 seconds.", line: "Pick one part per column." },
   { id: "labs", look: "lab", lead: "Still curious?", line: "Peek inside the experiments." },
   { id: "contact", look: "formal", lead: "I dressed up for this.", line: "Say hi to Thapendra." },
 ] as const;
